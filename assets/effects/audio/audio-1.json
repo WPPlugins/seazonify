@@ -1,0 +1,67 @@
+{
+    "page": 1,
+    "total_pages": 1,
+    "total": 4,
+    "effects": [
+        {
+            "id": "fireplace-1",
+            "name": "Cozy Fireplace",
+            "description": "Crackling fire sounds for warmth",
+            "icon": "🔥",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/fireplace.webp",
+            "author": "Seazonify",
+            "version": "1.0.0",
+            "created": "2024-01-15",
+            "audioJsUrl": "audio/fireplace-1.js",
+            "audioUrl": "audio/mp3/fireplace-1.mp3",
+            "url": "audio/mp3/fireplace-1.mp3",
+            "jsUrl": "audio/fireplace-1.js"
+        },
+        {
+            "id": "forest-sounds-1",
+            "name": "Forest Sounds",
+            "description": "Birds and nature ambience",
+            "icon": "🌲",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/forest-sounds.webp",
+            "author": "Seazonify",
+            "version": "1.0.0",
+            "created": "2024-01-15",
+            "audioJsUrl": "audio/forest-sounds-1.js",
+            "audioUrl": "audio/mp3/forest-sounds-1.mp3",
+            "url": "audio/mp3/forest-sounds-1.mp3",
+            "jsUrl": "audio/forest-sounds-1.js"
+        },
+        {
+            "id": "ocean-waves-1",
+            "name": "Ocean Waves",
+            "description": "Calming ocean sounds with seagulls",
+            "icon": "🌊",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/ocean-waves.webp",
+            "author": "Seazonify",
+            "version": "1.0.0",
+            "created": "2024-01-15",
+            "audioJsUrl": "audio/ocean-waves-1.js",
+            "audioUrl": "audio/mp3/ocean-waves-1.mp3",
+            "url": "audio/mp3/ocean-waves-1.mp3",
+            "jsUrl": "audio/ocean-waves-1.js"
+        },
+        {
+            "id": "rain-ambience-1",
+            "name": "Rain Ambience",
+            "description": "Soothing rain sounds for relaxation",
+            "icon": "🌧️",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/rain-ambience.webp",
+            "author": "Seazonify",
+            "version": "1.0.0",
+            "created": "2024-01-15",
+            "audioJsUrl": "audio/rain-ambience-1.js",
+            "audioUrl": "audio/mp3/rain-ambience-1.mp3",
+            "url": "audio/mp3/rain-ambience-1.mp3",
+            "jsUrl": "audio/rain-ambience-1.js"
+        }
+    ]
+}

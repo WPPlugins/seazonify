@@ -1,0 +1,20 @@
+{
+    "page": 1,
+    "total_pages": 1,
+    "total": 1,
+    "effects": [
+        {
+            "id": "winter-magic",
+            "name": "Winter Magic",
+            "description": "Magical winter sparkles and frost effects",
+            "icon": "🪄",
+            "type": "combo",
+            "thumbnail": "combo/thumbnails/winter-magic.webp",
+            "author": "Seazonify",
+            "version": "1.0.0",
+            "created": "2024-01-15",
+            "visualJsUrl": "combo/winter-magic.js",
+            "jsUrl": "combo/winter-magic.js"
+        }
+    ]
+}

@@ -17,7 +17,7 @@ const happyNewYearEffect = {
   tags: ["new year", "celebration", "fireworks", "cinematic", "portal", "elegant", "particles"],
 
   css: `
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;700&display=swap');
+    
 
     .szfy-hny-root {
       position: fixed;

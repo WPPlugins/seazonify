@@ -26,7 +26,7 @@ const ramadanMubarakEffect = {
   tags: ["ramadan", "mubarak", "islam", "legendary", "opening", "gold", "responsive"],
 
   css: `
-    @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&display=swap');
+    
 
     .szfy-le-container {
       position: fixed;

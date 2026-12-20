@@ -17,7 +17,7 @@ const eidUlFitrEffect = {
   tags: ["eid", "eid ul fitr", "religious", "classic", "lantern-only"],
 
   css: `
-    @import url('https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel+Decorative:wght@400;700&display=swap');
+    
 
     .szfy-eid-root {
       position: fixed;

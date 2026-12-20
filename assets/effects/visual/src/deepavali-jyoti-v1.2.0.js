@@ -23,7 +23,7 @@ const deepavaliEffect = {
       overflow: hidden;
       font-family: 'Cinzel', serif;
     }
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+    
     #szfy-diwali-canvas-v1-2-0 {
       width: 100%;
       height: 100%;

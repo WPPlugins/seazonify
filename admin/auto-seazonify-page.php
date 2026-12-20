@@ -1,161 +1,180 @@
 <?php
-/**
- * Admin Auto Seazonify Page Template - SEAZONIFY V11 EXPANDED FEATURES
- * Focused on density, expanded features, and responsive button fixes.
- */
-
 if (!defined('ABSPATH')) {
     exit;
 }
 
-$seazonify_settings = get_option('seazonify_settings', array());
-$seazonify_admin = new Seazonify_Admin();
-$seazonify_status_data = $seazonify_admin->get_connection_status();
-
-$seazonify_is_connected = !empty($seazonify_status_data);
-$seazonify_current_plan_slug = isset($seazonify_status_data['subscription']['slug']) ? $seazonify_status_data['subscription']['slug'] : (isset($seazonify_status_data['user']['plan']) ? $seazonify_status_data['user']['plan'] : 'free');
+$seazonify_is_pro        = (bool) apply_filters('seazonify_is_pro', false);
+$seazonify_dashboard_url = admin_url('admin.php?page=seazonify');
+$seazonify_settings_url  = admin_url('admin.php?page=seazonify-settings');
 
 $seazonify_plans = array(
     array(
-        'name' => 'Sprout',
-        'slug' => 'sprout',
-        'price' => '$12',
-        'period' => 'mo',
-        'description' => 'Seasons + Holidays for your sites',
-        'intelligence' => 'Seasonal + Holiday',
+        'name'     => __('Seed', 'seazonify'),
+        'badge'    => __('Basic', 'seazonify'),
+        'price'    => '$6',
+        'tagline'  => __('For personal sites', 'seazonify'),
+        'featured' => false,
         'features' => array(
-            '✨ Seasonal effects',
-            '🎉 Holiday effects',
-            '⚙️ Custom scheduling',
-            '🌐 Up to 2 sites',
-            '🔌 50K API calls/month',
-            '📊 Site Analytics'
+            __('Seasonal & holiday effects', 'seazonify'),
+            __('Custom effect scheduling', 'seazonify'),
+            __('Preset seasonal campaigns', 'seazonify'),
+            __('1 site • 50K visitors/mo', 'seazonify'),
+            __('Basic Analytics', 'seazonify'),
         ),
-        'buttonText' => 'Upgrade',
-        'popular' => false
+        'cta'      => __('Get Seed', 'seazonify'),
+        'url'      => 'https://seazonify.com/signup?plan=seed',
     ),
     array(
-        'name' => 'Bloom',
-        'slug' => 'bloom',
-        'price' => '$29',
-        'period' => 'mo',
-        'description' => 'Add weather intelligence to sites',
-        'intelligence' => 'Weather Intelligence',
+        'name'     => __('Sprout', 'seazonify'),
+        'badge'    => __('Starter', 'seazonify'),
+        'price'    => '$12',
+        'tagline'  => __('For blogs & growing sites', 'seazonify'),
+        'featured' => false,
         'features' => array(
-            '✅ Everything in Sprout',
-            '🌤️ Weather-responsive',
-            '📍 Location-intelligence',
-            '🌐 Up to 5 sites',
-            '🔌 300K API calls/month',
-            '📧 Email support'
+            __('Everything in Seed', 'seazonify'),
+            __('Brand-customizable campaigns', 'seazonify'),
+            __('Custom URL exclusions', 'seazonify'),
+            __('Up to 3 sites • 150K visitors/mo', 'seazonify'),
+            __('Campaign & Site Analytics', 'seazonify'),
         ),
-        'buttonText' => 'Upgrade now',
-        'popular' => true
+        'cta'      => __('Get Sprout', 'seazonify'),
+        'url'      => 'https://seazonify.com/signup?plan=sprout',
     ),
     array(
-        'name' => 'Thrive',
-        'slug' => 'thrive',
-        'price' => '$59',
-        'period' => 'mo',
-        'description' => 'Upload your own custom effects',
-        'intelligence' => 'Custom Effects',
+        'name'     => __('Bloom', 'seazonify'),
+        'badge'    => __('Most Popular', 'seazonify'),
+        'price'    => '$24',
+        'tagline'  => __('For active brands & stores', 'seazonify'),
+        'featured' => true,
         'features' => array(
-            '✅ Everything in Bloom',
-            '🎨 Custom effect uploads',
-            '💬 Live support',
-            '🌐 Up to 10 sites',
-            '🔌 1M API calls/month',
-            '⚡ High Priority Engine'
+            __('Everything in Sprout', 'seazonify'),
+            __('Weather-responsive effects', 'seazonify'),
+            __('Location-based intelligence', 'seazonify'),
+            __('Up to 5 sites • 500K visitors/mo', 'seazonify'),
+            __('Email support', 'seazonify'),
         ),
-        'buttonText' => 'Upgrade',
-        'popular' => false
+        'cta'      => __('Choose Bloom', 'seazonify'),
+        'url'      => 'https://seazonify.com/signup?plan=bloom',
     ),
     array(
-        'name' => 'Flourish',
-        'slug' => 'flourish',
-        'price' => '$99',
-        'period' => 'mo',
-        'description' => 'AI-powered optimization',
-        'intelligence' => 'AI Intelligence',
+        'name'     => __('Thrive', 'seazonify'),
+        'badge'    => __('Agency', 'seazonify'),
+        'price'    => '$48',
+        'tagline'  => __('For agencies & high-traffic teams', 'seazonify'),
+        'featured' => false,
         'features' => array(
-            '✅ Everything in Thrive',
-            '⭐ Priority support',
-            '🌐 Up to 30 sites',
-            '🔌 2M+ API calls/month',
-            '🏷️ White labeling',
-            '🤖 AI Automation'
+            __('Everything in Bloom', 'seazonify'),
+            __('Custom effect uploads', 'seazonify'),
+            __('White labeling & live support', 'seazonify'),
+            __('Up to 10 sites • 1.5M visitors/mo', 'seazonify'),
         ),
-        'buttonText' => 'Upgrade',
-        'popular' => false
-    )
+        'cta'      => __('Get Thrive', 'seazonify'),
+        'url'      => 'https://seazonify.com/signup?plan=thrive',
+    ),
 );
 ?>
 
-<div class="sz-v6-workspace auto-seazonify-view">
-    <!-- Premium Coming Soon Hero -->
-    <section class="sz-premium-hero upcoming">
-        <div class="sz-hero-canvas"></div>
-        <div class="sz-hero-content">
-            <div class="sz-v11-badge-wrap">
-                <span class="sz-v11-badge pulse"><?php esc_html_e('COMING SOON', 'seazonify'); ?></span>
-            </div>
-            <h1 class="sz-v11-title"><?php esc_html_e('Seasonal', 'seazonify'); ?> <span class="sz-text-gradient"><?php esc_html_e('Intelligence', 'seazonify'); ?></span></h1>
-            <p class="sz-v11-subtitle"><?php esc_html_e('We\'re building the world\'s first AI-powered seasonal engine. Automated weather triggers, holiday sync, and location-aware atmosphere are arriving soon.', 'seazonify'); ?></p>
-            
-            <div class="sz-v11-coming-soon-features">
-                <div class="cs-feature">
-                    <span class="dashicons dashicons-marker"></span>
-                    <strong><?php esc_html_e('Geo-Targeting', 'seazonify'); ?></strong>
-                </div>
-                <div class="cs-feature">
-                    <span class="dashicons dashicons-cloud"></span>
-                    <strong><?php esc_html_e('Weather API', 'seazonify'); ?></strong>
-                </div>
-                <div class="cs-feature">
-                    <span class="dashicons dashicons-calendar-alt"></span>
-                    <strong><?php esc_html_e('Holiday Sync', 'seazonify'); ?></strong>
-                </div>
-            </div>
+<div class="sz-dash-wrap">
+    <!-- Header -->
+    <div class="sz-dash-header">
+        <div>
+            <h1 class="sz-dash-title">
+                <?php esc_html_e('Seasonal Campaigns on ', 'seazonify'); ?><span class="sz-brand-accent"><?php esc_html_e('Autopilot', 'seazonify'); ?></span>
+            </h1>
+            <p class="sz-dash-subtitle">
+                <?php esc_html_e('Static websites feel forgettable. Auto Seazonify turns every holiday, festival, and weather shift into a memorable visitor experience that lifts engagement—with zero manual upkeep.', 'seazonify'); ?>
+            </p>
+        </div>
 
-            <div class="sz-hero-actions">
-                <a href="https://discord.com/invite/HknBRy9h46" target="_blank" class="sz-v11-btn-primary sz-glow"><?php esc_html_e('Join the Discord', 'seazonify'); ?></a>
-            </div>
+        <div class="sz-dash-header-actions">
+            <a href="https://seazonify.com/auto-seazonify" target="_blank" rel="noopener noreferrer" class="sz-dash-btn sz-dash-btn-primary">
+                <?php esc_html_e('Start Seasonal Campaigns', 'seazonify'); ?>
+            </a>
+            <a href="<?php echo esc_url($seazonify_dashboard_url); ?>" class="sz-dash-btn sz-dash-btn-secondary">
+                <?php esc_html_e('Dashboard', 'seazonify'); ?>
+            </a>
         </div>
-    </section>
-
-    <!-- Value Propositions -->
-    <section class="sz-v11-features-row">
-        <div class="sz-v11-feature-item">
-            <div class="icon-wrap blue"><span class="dashicons dashicons-calendar-alt"></span></div>
-            <div class="text-wrap">
-                <h3><?php esc_html_e('Hands-Free Atmosphere', 'seazonify'); ?></h3>
-                <p><?php esc_html_e('Never worry about switching effects manually again. Our engine tracks global events for you.', 'seazonify'); ?></p>
-            </div>
-        </div>
-        <div class="sz-v11-feature-item">
-            <div class="icon-wrap purple"><span class="dashicons dashicons-performance"></span></div>
-            <div class="text-wrap">
-                <h3><?php esc_html_e('Vortex Optimization', 'seazonify'); ?></h3>
-                <p><?php esc_html_e('Advanced asset loading ensures zero impact on your Core Web Vitals and SEO.', 'seazonify'); ?></p>
-            </div>
-        </div>
-        <div class="sz-v11-feature-item">
-            <div class="icon-wrap green"><span class="dashicons dashicons-awards"></span></div>
-            <div class="text-wrap">
-                <h3><?php esc_html_e('Enterprise Grade', 'seazonify'); ?></h3>
-                <p><?php esc_html_e('The same infrastructure powering high-traffic brands, now available for your WordPress site.', 'seazonify'); ?></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bottom Note -->
-    <div class="sz-v11-footer-note">
-        <span class="dashicons dashicons-lock"></span>
-        <p><?php esc_html_e('This feature will be exclusive to Seazonify subscribers.', 'seazonify'); ?> <a href="<?php echo esc_url(admin_url('options-general.php?page=seazonify')); ?>"><?php esc_html_e('View Dashboard', 'seazonify'); ?> &rarr;</a></p>
     </div>
-</div>
-</div>
-<?php
-// Inline styles moved to admin.css
-?>
+
+    <!-- Why Seasonal Campaigns Matter (Product Outcomes) -->
+    <div class="sz-section-head">
+        <h2><?php esc_html_e('Why Seasonal Campaigns Work', 'seazonify'); ?></h2>
+        <span class="sz-ui-badge sz-ui-badge-slate"><?php esc_html_e('Global Timeline + Custom Scheduler + Analytics', 'seazonify'); ?></span>
+    </div>
+
+    <div class="sz-matrix-4">
+        <div class="sz-auto-feature-card">
+            <span class="dashicons dashicons-heart"></span>
+            <h3><?php esc_html_e('Memorable First Impressions', 'seazonify'); ?></h3>
+            <p><?php esc_html_e('Atmosphere makes your site feel alive and cared for—keeping visitors exploring longer instead of bouncing.', 'seazonify'); ?></p>
+        </div>
+        <div class="sz-auto-feature-card">
+            <span class="dashicons dashicons-megaphone"></span>
+            <h3><?php esc_html_e('Higher Campaign Conversions', 'seazonify'); ?></h3>
+            <p><?php esc_html_e('Match seasonal promotions, launches, and holidays with timely visual & audio cues that drive action.', 'seazonify'); ?></p>
+        </div>
+        <div class="sz-auto-feature-card">
+            <span class="dashicons dashicons-admin-site-alt3"></span>
+            <h3><?php esc_html_e('Local Cultural & Weather Fit', 'seazonify'); ?></h3>
+            <p><?php esc_html_e('Celebrate each visitor’s regional festivals and live weather automatically in their own timezone.', 'seazonify'); ?></p>
+        </div>
+        <div class="sz-auto-feature-card">
+            <span class="dashicons dashicons-performance"></span>
+            <h3><?php esc_html_e('Zero Speed Penalty', 'seazonify'); ?></h3>
+            <p><?php esc_html_e('Lightweight 60fps effects that never block content, hurt Core Web Vitals, or require manual cleanup.', 'seazonify'); ?></p>
+        </div>
+    </div>
+
+    <!-- Pricing Matrix -->
+    <div class="sz-section-head">
+        <h2>
+            <?php esc_html_e('Simple, Transparent ', 'seazonify'); ?><span class="sz-brand-accent"><?php esc_html_e('Pricing', 'seazonify'); ?></span>
+        </h2>
+        <a href="https://seazonify.com/pricing" target="_blank" rel="noopener noreferrer" class="sz-dash-link">
+            <?php esc_html_e('Yearly (2 months free) & INR on seazonify.com →', 'seazonify'); ?>
+        </a>
+    </div>
+
+    <div class="sz-matrix-4" style="margin-bottom: 22px;">
+        <?php foreach ($seazonify_plans as $seazonify_plan) : ?>
+            <div class="sz-auto-plan-card <?php echo $seazonify_plan['featured'] ? 'is-featured' : ''; ?>">
+                <div>
+                    <span class="sz-ui-badge <?php echo $seazonify_plan['featured'] ? 'sz-ui-badge-indigo' : 'sz-ui-badge-slate'; ?>">
+                        <?php echo esc_html($seazonify_plan['badge']); ?>
+                    </span>
+                </div>
+                <h3><?php echo esc_html($seazonify_plan['name']); ?></h3>
+                <div class="sz-auto-plan-price">
+                    <strong><?php echo esc_html($seazonify_plan['price']); ?></strong>
+                    <span><?php esc_html_e('/ month', 'seazonify'); ?></span>
+                </div>
+                <p class="sz-auto-plan-tagline"><?php echo esc_html($seazonify_plan['tagline']); ?></p>
+                <ul class="sz-auto-plan-list">
+                    <?php foreach ($seazonify_plan['features'] as $seazonify_feat) : ?>
+                        <li>
+                            <span class="dashicons dashicons-yes"></span>
+                            <span><?php echo esc_html($seazonify_feat); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <a
+                    href="<?php echo esc_url($seazonify_plan['url']); ?>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="sz-dash-btn <?php echo $seazonify_plan['featured'] ? 'sz-dash-btn-primary' : 'sz-dash-btn-secondary'; ?> sz-dash-btn-full"
+                >
+                    <?php echo esc_html($seazonify_plan['cta']); ?>
+                </a>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:#94a3b8;">
+        <span>
+            <?php echo $seazonify_is_pro
+                ? esc_html__('Auto Seazonify is active on this site.', 'seazonify')
+                : esc_html__('Already have an Auto Seazonify account?', 'seazonify'); ?>
+        </span>
+        <a href="<?php echo esc_url($seazonify_settings_url); ?>" class="sz-dash-link"><?php esc_html_e('Manage Connection in Settings →', 'seazonify'); ?></a>
+    </div>
 </div>

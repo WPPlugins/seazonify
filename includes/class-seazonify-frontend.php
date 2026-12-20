@@ -30,6 +30,16 @@ class Seazonify_Frontend {
         if (empty($settings['enabled']) && !is_customize_preview()) {
             return;
         }
+
+        // Admin-only preview mode
+        if (!empty($settings['admin_only']) && !current_user_can('manage_options') && !is_customize_preview()) {
+            return;
+        }
+
+        // Disable on mobile devices if configured
+        if (!empty($settings['disable_mobile']) && wp_is_mobile() && !is_customize_preview()) {
+            return;
+        }
         
         // Check display conditions
         if (!$this->should_display_effects($settings)) {
@@ -45,11 +55,14 @@ class Seazonify_Frontend {
             return;
         }
 
+        $controller_path = SEAZONIFY_PLUGIN_DIR . 'admin/js/seazonify.js';
+        $controller_ver  = file_exists($controller_path) ? filemtime($controller_path) : SEAZONIFY_VERSION;
+
         wp_enqueue_script(
             'seazonify-controller',
             Seazonify_Effects::get_controller_url(),
             array(),
-            SEAZONIFY_VERSION,
+            $controller_ver,
             true
         );
     }
@@ -79,24 +92,34 @@ class Seazonify_Frontend {
         }
         if (!empty($combo_id)) {
             $combo_url = Seazonify_Effects::get_effect_url($combo_id, 'combo');
-            if ($combo_url) $attributes['combo'] = $combo_url;
+            if ($combo_url) {
+                $attributes['combo'] = $combo_url;
+            }
+            if (!empty($settings['combo_configs'][$combo_id]) && is_array($settings['combo_configs'][$combo_id])) {
+                $attributes['data-combo-config'] = wp_json_encode($settings['combo_configs'][$combo_id]);
+            }
         }
 
         $attributes['seazonify-logo'] = SEAZONIFY_LOGO_URL;
         $attributes['seazonify-cdn'] = SEAZONIFY_CDN_BASE;
         $attributes['seazonify-base'] = SEAZONIFY_PLUGIN_URL;
+        $attributes['data-sidebar'] = !empty($settings['show_controller']) ? 'true' : 'false';
 
         $attr_string = '';
 
         foreach ($attributes as $name => $value) {
             if (strpos($tag, " $name=") === false) {
-                $attr_string .= ' ' . esc_attr($name) . '="' . esc_url($value) . '"';
+                $escaped = (strpos($name, 'data-') === 0) ? esc_attr($value) : esc_url($value);
+                $attr_string .= ' ' . esc_attr($name) . '="' . $escaped . '"';
             }
         }
 
         // Add defer and crossorigin if not already present
         if (strpos($tag, ' defer') === false) {
             $attr_string .= ' defer';
+        }
+        if (!empty($settings['defer_load']) && strpos($tag, ' fetchpriority=') === false) {
+            $attr_string .= ' fetchpriority="low"';
         }
         if (strpos($tag, ' crossorigin=') === false) {
             $attr_string .= ' crossorigin="anonymous"';
@@ -111,12 +134,22 @@ class Seazonify_Frontend {
      */
     public function inject_custom_styles() {
         $settings = get_option('seazonify_settings', array());
-        
+        $css = '';
+
         // Hide controller button if disabled
         if (empty($settings['show_controller'])) {
+            $css .= '.szfy-sidebar-btn { display: none !important; }';
+        }
+
+        // Respect OS-level reduced motion preference
+        if (!empty($settings['respect_reduced_motion'])) {
+            $css .= '@media (prefers-reduced-motion: reduce) { #seazonify-canvas, .szfy-canvas, .szfy-sidebar-btn { display: none !important; } }';
+        }
+
+        if ($css !== '') {
             wp_register_style('seazonify-frontend-extra', false, array(), SEAZONIFY_VERSION);
             wp_enqueue_style('seazonify-frontend-extra');
-            wp_add_inline_style('seazonify-frontend-extra', '.szfy-sidebar-btn { display: none !important; }');
+            wp_add_inline_style('seazonify-frontend-extra', $css);
         }
     }
     
@@ -127,7 +160,12 @@ class Seazonify_Frontend {
      * @return bool True if should display, false otherwise
      */
     private function should_display_effects($settings) {
-        $display_on = isset($settings['display_on']) ? $settings['display_on'] : 'all';
+        $display_on    = isset($settings['display_on']) ? $settings['display_on'] : 'all';
+        $exclude_pages = isset($settings['exclude_pages']) && is_array($settings['exclude_pages']) ? array_map('absint', $settings['exclude_pages']) : array();
+
+        if (!empty($exclude_pages) && is_page() && in_array((int) get_the_ID(), $exclude_pages, true)) {
+            return false;
+        }
         
         // All pages
         if ($display_on === 'all') {

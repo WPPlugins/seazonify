@@ -4,17 +4,338 @@
     "total": 1,
     "effects": [
         {
-            "id": "winter-magic",
-            "name": "Winter Magic",
-            "description": "Magical winter sparkles and frost effects",
-            "icon": "🪄",
+            "id": "holiday-promo-banner-v1.0.2",
+            "name": "Holiday Promo Banner",
+            "description": "Festive announcement bar with animated holiday shimmer, coupon copy button, CTA, and header-safe push.",
+            "icon": "🏷️",
             "type": "combo",
-            "thumbnail": "combo/thumbnails/winter-magic.webp",
-            "author": "Seazonify",
-            "version": "1.0.0",
-            "created": "2024-01-15",
-            "visualJsUrl": "combo/winter-magic.js",
-            "jsUrl": "combo/winter-magic.js"
+            "thumbnail": "combo/thumbnails/holiday-promo-thumbnail.png",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.2",
+            "created": "2026-12-18",
+            "visualJsUrl": "combo/holiday-promo-banner-v1.0.2.js",
+            "jsUrl": "combo/holiday-promo-banner-v1.0.2.js",
+            "schema": [
+                {
+                    "key": "text",
+                    "label": "Headline",
+                    "type": "text",
+                    "group": "Content",
+                    "default": "✨ Holiday Special — Enjoy 20% Off Sitewide!"
+                },
+                {
+                    "key": "coupon",
+                    "label": "Coupon Code",
+                    "type": "text",
+                    "group": "Content",
+                    "default": "SEASON20",
+                    "placeholder": "Optional"
+                },
+                {
+                    "key": "ctaText",
+                    "label": "Button Text",
+                    "type": "text",
+                    "group": "Content",
+                    "default": "Shop Now"
+                },
+                {
+                    "key": "ctaUrl",
+                    "label": "Button Link",
+                    "type": "url",
+                    "group": "Content",
+                    "default": "#pricing"
+                },
+                {
+                    "key": "bgColor",
+                    "label": "Background Color",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#0f172a"
+                },
+                {
+                    "key": "textColor",
+                    "label": "Text Color",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#f8fafc"
+                },
+                {
+                    "key": "accentColor",
+                    "label": "Button Color",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#7c3aed"
+                },
+                {
+                    "key": "accentHoverColor",
+                    "label": "Button Hover Color",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#6d28d9"
+                },
+                {
+                    "key": "buttonTextColor",
+                    "label": "Button Text Color",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#ffffff"
+                },
+                {
+                    "key": "couponBgColor",
+                    "label": "Coupon Background",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#1e293b"
+                },
+                {
+                    "key": "couponHoverBgColor",
+                    "label": "Coupon Hover Background",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#334155"
+                },
+                {
+                    "key": "closeColor",
+                    "label": "Close Button Color",
+                    "type": "color",
+                    "group": "Colors & Typography",
+                    "default": "#cbd5e1"
+                },
+                {
+                    "key": "fontFamily",
+                    "label": "Font Family",
+                    "type": "select",
+                    "group": "Colors & Typography",
+                    "options": [
+                        {
+                            "label": "Inter (Clean Sans)",
+                            "value": "'Inter', system-ui, sans-serif"
+                        },
+                        {
+                            "label": "Plus Jakarta Sans",
+                            "value": "'Plus Jakarta Sans', system-ui, sans-serif"
+                        },
+                        {
+                            "label": "Editorial Serif",
+                            "value": "Georgia, 'Times New Roman', serif"
+                        },
+                        {
+                            "label": "Monospace",
+                            "value": "ui-monospace, SFMono-Regular, monospace"
+                        }
+                    ],
+                    "default": "'Inter', system-ui, sans-serif"
+                },
+                {
+                    "key": "fontSize",
+                    "label": "Font Size",
+                    "type": "range",
+                    "group": "Colors & Typography",
+                    "min": 11,
+                    "max": 18,
+                    "step": 1,
+                    "unit": "px",
+                    "default": 13
+                },
+                {
+                    "key": "showBorder",
+                    "label": "Show Bottom Border",
+                    "type": "toggle",
+                    "group": "Borders & Effects",
+                    "default": true
+                },
+                {
+                    "key": "borderColor",
+                    "label": "Banner Border Color",
+                    "type": "color",
+                    "group": "Borders & Effects",
+                    "default": "#334155"
+                },
+                {
+                    "key": "borderWidth",
+                    "label": "Banner Border Width",
+                    "type": "range",
+                    "group": "Borders & Effects",
+                    "min": 0,
+                    "max": 6,
+                    "step": 1,
+                    "unit": "px",
+                    "default": 1
+                },
+                {
+                    "key": "showAccentStrip",
+                    "label": "Show Bottom Accent Strip",
+                    "type": "toggle",
+                    "group": "Borders & Effects",
+                    "default": true
+                },
+                {
+                    "key": "couponBorderColor",
+                    "label": "Coupon Border Color",
+                    "type": "color",
+                    "group": "Borders & Effects",
+                    "default": "#64748b"
+                },
+                {
+                    "key": "couponBorderStyle",
+                    "label": "Coupon Border Style",
+                    "type": "select",
+                    "group": "Borders & Effects",
+                    "options": [
+                        {
+                            "label": "Dashed",
+                            "value": "dashed"
+                        },
+                        {
+                            "label": "Solid",
+                            "value": "solid"
+                        },
+                        {
+                            "label": "Dotted",
+                            "value": "dotted"
+                        },
+                        {
+                            "label": "None",
+                            "value": "none"
+                        }
+                    ],
+                    "default": "dashed"
+                },
+                {
+                    "key": "buttonBorderColor",
+                    "label": "Button Border Color",
+                    "type": "color",
+                    "group": "Borders & Effects",
+                    "default": "#8b5cf6"
+                },
+                {
+                    "key": "buttonBorderWidth",
+                    "label": "Button Border Width",
+                    "type": "range",
+                    "group": "Borders & Effects",
+                    "min": 0,
+                    "max": 4,
+                    "step": 1,
+                    "unit": "px",
+                    "default": 0
+                },
+                {
+                    "key": "showShimmer",
+                    "label": "Enable Shimmer Animation",
+                    "type": "toggle",
+                    "group": "Borders & Effects",
+                    "default": true
+                },
+                {
+                    "key": "pushPage",
+                    "label": "Push site down (leave gap above header)",
+                    "type": "toggle",
+                    "group": "Layout & Spacing",
+                    "default": true
+                },
+                {
+                    "key": "pageGap",
+                    "label": "Extra Gap Below Banner",
+                    "type": "range",
+                    "group": "Layout & Spacing",
+                    "min": 0,
+                    "max": 32,
+                    "step": 2,
+                    "unit": "px",
+                    "default": 0
+                },
+                {
+                    "key": "showClose",
+                    "label": "Allow Visitors to Dismiss",
+                    "type": "toggle",
+                    "group": "Layout & Spacing",
+                    "default": true
+                },
+                {
+                    "key": "dismissCooldown",
+                    "label": "Re-show After Dismiss",
+                    "type": "select",
+                    "group": "Layout & Spacing",
+                    "options": [
+                        {
+                            "label": "This page only (re-show on reload)",
+                            "value": "0"
+                        },
+                        {
+                            "label": "Current browser session",
+                            "value": "session"
+                        },
+                        {
+                            "label": "24 hours",
+                            "value": "24h"
+                        },
+                        {
+                            "label": "7 days",
+                            "value": "7d"
+                        },
+                        {
+                            "label": "Never show again",
+                            "value": "never"
+                        }
+                    ],
+                    "default": "24h"
+                },
+                {
+                    "key": "paddingY",
+                    "label": "Bar Vertical Padding",
+                    "type": "range",
+                    "group": "Layout & Spacing",
+                    "min": 4,
+                    "max": 24,
+                    "step": 1,
+                    "unit": "px",
+                    "default": 10
+                },
+                {
+                    "key": "paddingX",
+                    "label": "Bar Horizontal Padding",
+                    "type": "range",
+                    "group": "Layout & Spacing",
+                    "min": 8,
+                    "max": 48,
+                    "step": 2,
+                    "unit": "px",
+                    "default": 16
+                },
+                {
+                    "key": "gap",
+                    "label": "Element Gap",
+                    "type": "range",
+                    "group": "Layout & Spacing",
+                    "min": 4,
+                    "max": 24,
+                    "step": 1,
+                    "unit": "px",
+                    "default": 10
+                },
+                {
+                    "key": "marginTop",
+                    "label": "Top Offset Margin",
+                    "type": "range",
+                    "group": "Layout & Spacing",
+                    "min": 0,
+                    "max": 24,
+                    "step": 1,
+                    "unit": "px",
+                    "default": 0
+                },
+                {
+                    "key": "buttonRadius",
+                    "label": "Button Corner Radius",
+                    "type": "range",
+                    "group": "Layout & Spacing",
+                    "min": 0,
+                    "max": 24,
+                    "step": 1,
+                    "unit": "px",
+                    "default": 8
+                }
+            ]
         }
     ]
 }

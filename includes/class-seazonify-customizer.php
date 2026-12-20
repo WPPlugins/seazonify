@@ -85,6 +85,14 @@ class Seazonify_Customizer {
             'settings' => 'seazonify_settings[combo_effect]',
             'type' => 'hidden',
         ));
+
+        // Combo Configs (associative array keyed by combo effect ID)
+        $wp_customize->add_setting('seazonify_settings[combo_configs]', array(
+            'default' => array(),
+            'type' => 'option',
+            'capability' => 'edit_theme_options',
+            'transport' => 'postMessage',
+        ));
         
         // Show Controller
         $wp_customize->add_setting('seazonify_settings[show_controller]', array(
@@ -106,11 +114,12 @@ class Seazonify_Customizer {
      * Enqueue preview scripts
      */
     public function enqueue_preview_scripts() {
+        $preview_js_path = SEAZONIFY_PLUGIN_DIR . 'assets/js/customizer-preview.js';
         wp_enqueue_script(
             'seazonify-customizer-preview',
             SEAZONIFY_PLUGIN_URL . 'assets/js/customizer-preview.js',
             array('jquery', 'customize-preview'),
-            SEAZONIFY_VERSION,
+            file_exists($preview_js_path) ? filemtime($preview_js_path) : SEAZONIFY_VERSION,
             true
         );
         
@@ -119,6 +128,7 @@ class Seazonify_Customizer {
             'effects_url'    => SEAZONIFY_EFFECTS_URL,
             'cdn_base'       => Seazonify_Effects::get_cdn_base_url(),
             'ajax_url'       => admin_url('admin-ajax.php'),
+            'show_controller'=> !empty(get_option('seazonify_settings', array())['show_controller']),
         ));
     }
     
@@ -126,11 +136,12 @@ class Seazonify_Customizer {
      * Enqueue control scripts
      */
     public function enqueue_control_scripts() {
+        $controls_css_path = SEAZONIFY_PLUGIN_DIR . 'assets/css/customizer-controls.css';
         wp_enqueue_style(
             'seazonify-customizer-controls',
             SEAZONIFY_PLUGIN_URL . 'assets/css/customizer-controls.css',
             array(),
-            SEAZONIFY_VERSION
+            file_exists($controls_css_path) ? filemtime($controls_css_path) : SEAZONIFY_VERSION
         );
         
         wp_enqueue_script(

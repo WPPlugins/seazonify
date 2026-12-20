@@ -26,12 +26,19 @@ class Seazonify_Admin
         add_action('wp_ajax_seazonify_init_connect', array($this, 'ajax_init_connect'));
         add_action('wp_ajax_seazonify_verify_connect', array($this, 'ajax_verify_connect'));
         add_action('wp_ajax_seazonify_complete_registration', array($this, 'ajax_complete_registration'));
+        add_action('wp_ajax_seazonify_skip_onboarding', array($this, 'ajax_skip_onboarding'));
+        add_action('wp_ajax_seazonify_toggle_engine', array($this, 'ajax_toggle_engine'));
+        add_action('wp_ajax_seazonify_activate_effect', array($this, 'ajax_activate_effect'));
+        add_action('wp_ajax_seazonify_clear_cache', array($this, 'ajax_clear_cache'));
+        add_action('wp_ajax_seazonify_reset_settings', array($this, 'ajax_reset_settings'));
+        add_action('wp_ajax_seazonify_save_api_key', array($this, 'ajax_save_api_key'));
+        add_action('wp_ajax_seazonify_save_combo_config', array($this, 'ajax_save_combo_config'));
 
 
 
         // Isolate Seazonify dashboard from 3rd party notices
         add_action('admin_head', array($this, 'remove_global_notices'), 1);
-        
+
         // Add global styling for the admin sidebar menu icon (Compliant method)
         add_action('admin_enqueue_scripts', array($this, 'enqueue_global_admin_styles'));
 
@@ -98,13 +105,13 @@ class Seazonify_Admin
             'seazonify-admin-js',
             SEAZONIFY_PLUGIN_URL . 'admin/js/admin.js',
             array('jquery'),
-            SEAZONIFY_VERSION,
+            filemtime(SEAZONIFY_PLUGIN_DIR . 'admin/js/admin.js'),
             true
         );
 
         wp_localize_script('seazonify-admin-js', 'seazonifyAdmin', array(
-            'ajax_url'      => admin_url('admin-ajax.php'),
-            'nonce'         => wp_create_nonce('seazonify_admin'),
+            'ajax_url' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('seazonify_admin'),
             'dashboard_url' => admin_url('admin.php?page=seazonify&connected=1')
         ));
     }
@@ -219,6 +226,10 @@ class Seazonify_Admin
         $data = json_decode($body, true);
 
         if (isset($data['success']) && $data['success']) {
+            if (!empty($data['api_key']) && empty($settings['api_key'])) {
+                $settings['api_key'] = sanitize_text_field($data['api_key']);
+                update_option('seazonify_settings', $settings);
+            }
             set_transient($cache_key, $data, 600); // 10 minutes cache
             return $data;
         }
@@ -272,6 +283,16 @@ class Seazonify_Admin
             array($this, 'render_auto_seazonify')
         );
 
+        // Seasonal Scheduler
+        add_submenu_page(
+            'seazonify',
+            __('Seasonal Scheduler', 'seazonify'),
+            __('Scheduler', 'seazonify'),
+            'manage_options',
+            'seazonify-scheduler',
+            array($this, 'render_scheduler_page')
+        );
+
         // Settings
         add_submenu_page(
             'seazonify',
@@ -319,6 +340,30 @@ class Seazonify_Admin
             $sanitized['show_controller'] = false;
         }
 
+        if (isset($input['admin_only'])) {
+            $sanitized['admin_only'] = !empty($input['admin_only']);
+        } elseif ($is_seazonify_submit) {
+            $sanitized['admin_only'] = false;
+        }
+
+        if (isset($input['disable_mobile'])) {
+            $sanitized['disable_mobile'] = !empty($input['disable_mobile']);
+        } elseif ($is_seazonify_submit) {
+            $sanitized['disable_mobile'] = false;
+        }
+
+        if (isset($input['respect_reduced_motion'])) {
+            $sanitized['respect_reduced_motion'] = !empty($input['respect_reduced_motion']);
+        } elseif ($is_seazonify_submit) {
+            $sanitized['respect_reduced_motion'] = false;
+        }
+
+        if (isset($input['defer_load'])) {
+            $sanitized['defer_load'] = !empty($input['defer_load']);
+        } elseif ($is_seazonify_submit) {
+            $sanitized['defer_load'] = false;
+        }
+
         if (isset($input['cache_duration'])) {
             $sanitized['cache_duration'] = absint($input['cache_duration']);
         }
@@ -345,10 +390,19 @@ class Seazonify_Admin
             $sanitized['include_pages'] = array();
         }
 
+        if (isset($input['exclude_pages'])) {
+            $sanitized['exclude_pages'] = is_array($input['exclude_pages']) ? array_map('absint', $input['exclude_pages']) : array();
+        } elseif ($is_seazonify_submit) {
+            $sanitized['exclude_pages'] = array();
+        }
+
         // CRITICAL: Preserve app_token. 
         // Only update if a non-empty token is explicitly provided in $input.
         if (!empty($input['app_token'])) {
             $sanitized['app_token'] = sanitize_text_field($input['app_token']);
+        }
+        if (isset($input['api_key'])) {
+            $sanitized['api_key'] = sanitize_text_field($input['api_key']);
         }
 
         return $sanitized;
@@ -475,7 +529,11 @@ class Seazonify_Admin
 
         $response = wp_remote_post(SEAZONIFY_APP_URL . '/api/plugin/v1/init-connect', array(
             'headers' => array('Content-Type' => 'application/json'),
-            'body' => wp_json_encode(array('email' => $email)),
+            'body' => wp_json_encode(array(
+                'email' => $email,
+                'platform' => 'wordpress',
+                'siteUrl' => get_site_url(),
+            )),
             'timeout' => 15,
         ));
 
@@ -495,8 +553,7 @@ class Seazonify_Admin
 
         if (isset($data['success']) && $data['success']) {
             wp_send_json_success($data);
-        }
-        else {
+        } else {
             wp_send_json_error(array('message' => isset($data['error']) ? $data['error'] : (isset($data['message']) ? $data['message'] : __('Failed to send verification code', 'seazonify'))));
         }
     }
@@ -549,8 +606,7 @@ class Seazonify_Admin
                 $this->save_app_token($data['appToken']);
             }
             wp_send_json_success($data);
-        }
-        else {
+        } else {
             wp_send_json_error(array('message' => isset($data['error']) ? $data['error'] : (isset($data['message']) ? $data['message'] : __('Verification failed', 'seazonify'))));
         }
     }
@@ -598,8 +654,7 @@ class Seazonify_Admin
                 $this->save_app_token($data['appToken']);
             }
             wp_send_json_success($data);
-        }
-        else {
+        } else {
             wp_send_json_error(array('message' => isset($data['error']) ? $data['error'] : __('Registration failed', 'seazonify')));
         }
     }
@@ -625,12 +680,11 @@ class Seazonify_Admin
         }
 
         $settings = get_option('seazonify_settings', array());
-        $is_connected = !empty($this->get_connection_status());
+        $can_access = $this->can_access_admin_pages();
 
-        if (!$is_connected) {
+        if (!$can_access) {
             include SEAZONIFY_PLUGIN_DIR . 'admin/welcome-page.php';
-        }
-        else {
+        } else {
             include SEAZONIFY_PLUGIN_DIR . 'admin/dashboard-page.php';
         }
     }
@@ -644,9 +698,7 @@ class Seazonify_Admin
             return;
 
         $settings = get_option('seazonify_settings', array());
-        $is_connected = !empty($this->get_connection_status());
-
-        if (!$is_connected) {
+        if (!$this->can_access_admin_pages()) {
             include SEAZONIFY_PLUGIN_DIR . 'admin/welcome-page.php';
             return;
         }
@@ -663,14 +715,29 @@ class Seazonify_Admin
             return;
 
         $settings = get_option('seazonify_settings', array());
-        $is_connected = !empty($this->get_connection_status());
-
-        if (!$is_connected) {
+        if (!$this->can_access_admin_pages()) {
             include SEAZONIFY_PLUGIN_DIR . 'admin/welcome-page.php';
             return;
         }
 
         include SEAZONIFY_PLUGIN_DIR . 'admin/auto-seazonify-page.php';
+    }
+
+    /**
+     * Render Seasonal Scheduler Page
+     */
+    public function render_scheduler_page()
+    {
+        if (!current_user_can('manage_options'))
+            return;
+
+        $settings = get_option('seazonify_settings', array());
+        if (!$this->can_access_admin_pages()) {
+            include SEAZONIFY_PLUGIN_DIR . 'admin/welcome-page.php';
+            return;
+        }
+
+        include SEAZONIFY_PLUGIN_DIR . 'admin/scheduler-page.php';
     }
 
     /**
@@ -682,9 +749,7 @@ class Seazonify_Admin
             return;
 
         $settings = get_option('seazonify_settings', array());
-        $is_connected = !empty($this->get_connection_status());
-
-        if (!$is_connected) {
+        if (!$this->can_access_admin_pages()) {
             include SEAZONIFY_PLUGIN_DIR . 'admin/welcome-page.php';
             return;
         }
@@ -698,5 +763,219 @@ class Seazonify_Admin
     public function render_page()
     {
         $this->render_dashboard();
+    }
+
+    /**
+     * Allow access when connected or when local mode onboarding was skipped.
+     */
+    private function can_access_admin_pages()
+    {
+        return !empty($this->get_connection_status()) || (bool) get_option('seazonify_onboarding_skipped', false);
+    }
+
+    /**
+     * AJAX: Skip onboarding and continue in Local Mode.
+     */
+    public function ajax_skip_onboarding()
+    {
+        check_ajax_referer('seazonify_admin', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Unauthorized', 'seazonify')), 403);
+        }
+
+        update_option('seazonify_onboarding_skipped', 1);
+        wp_send_json_success(array('redirect' => admin_url('admin.php?page=seazonify')));
+    }
+
+    /**
+     * AJAX: Toggle engine enabled/paused from Dashboard.
+     */
+    public function ajax_toggle_engine()
+    {
+        check_ajax_referer('seazonify_admin', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Unauthorized', 'seazonify')), 403);
+        }
+
+        $settings = get_option('seazonify_settings', array());
+        if (!is_array($settings)) {
+            $settings = array();
+        }
+        $settings['enabled'] = empty($settings['enabled']) ? 1 : 0;
+        update_option('seazonify_settings', $settings);
+
+        wp_send_json_success(array('enabled' => !empty($settings['enabled'])));
+    }
+
+    /**
+     * AJAX: Activate a bundled effect directly from Explore Effects.
+     */
+    public function ajax_activate_effect()
+    {
+        check_ajax_referer('seazonify_admin', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Unauthorized', 'seazonify')), 403);
+        }
+
+        $effect_id = isset($_POST['effect_id']) ? sanitize_text_field(wp_unslash($_POST['effect_id'])) : '';
+        $category = isset($_POST['category']) ? sanitize_text_field(wp_unslash($_POST['category'])) : 'visual';
+
+        if (empty($effect_id)) {
+            wp_send_json_error(array('message' => __('Missing effect ID.', 'seazonify')), 400);
+        }
+
+        $settings = get_option('seazonify_settings', array());
+        if (!is_array($settings)) {
+            $settings = array();
+        }
+
+        $settings['enabled'] = 1;
+        if ($category === 'audio') {
+            $settings['audio_effect'] = $effect_id;
+        } elseif ($category === 'combos' || $category === 'combo') {
+            $settings['combo_effect'] = $effect_id;
+        } else {
+            $settings['visual_effect'] = $effect_id;
+        }
+
+        update_option('seazonify_settings', $settings);
+
+        wp_send_json_success(array(
+            'effect_id' => $effect_id,
+            'category' => $category,
+            'enabled' => true,
+        ));
+    }
+
+    /**
+     * AJAX: Clear cached effect transients.
+     */
+    public function ajax_clear_cache()
+    {
+        check_ajax_referer('seazonify_admin', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Unauthorized', 'seazonify')), 403);
+        }
+
+        Seazonify_Effects::clear_cache();
+        wp_send_json_success(array('message' => __('Effect cache cleared.', 'seazonify')));
+    }
+
+    /**
+     * AJAX: Reset plugin settings to defaults (preserving connection token).
+     */
+    public function ajax_reset_settings()
+    {
+        check_ajax_referer('seazonify_admin', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Unauthorized', 'seazonify')), 403);
+        }
+
+        $old = get_option('seazonify_settings', array());
+        $defaults = array(
+            'enabled' => false,
+            'show_controller' => true,
+            'admin_only' => false,
+            'disable_mobile' => false,
+            'respect_reduced_motion' => true,
+            'defer_load' => false,
+            'display_on' => 'all',
+            'include_pages' => array(),
+            'exclude_pages' => array(),
+            'cache_duration' => 3600,
+            'visual_effect' => '',
+            'audio_effect' => '',
+            'combo_effect' => '',
+        );
+
+        if (!empty($old['app_token'])) {
+            $defaults['app_token'] = $old['app_token'];
+        }
+
+        update_option('seazonify_settings', $defaults);
+        Seazonify_Effects::clear_cache();
+
+        wp_send_json_success(array('message' => __('Settings reset to defaults.', 'seazonify')));
+    }
+
+    /**
+     * AJAX: Save Auto Seazonify API / License Key and refresh connection status.
+     */
+    public function ajax_save_api_key()
+    {
+        check_ajax_referer('seazonify_admin', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Unauthorized', 'seazonify')), 403);
+        }
+
+        $api_key = isset($_POST['api_key']) ? sanitize_text_field(wp_unslash($_POST['api_key'])) : '';
+        if (empty($api_key)) {
+            wp_send_json_error(array('message' => __('Please enter a valid API or license key.', 'seazonify')), 400);
+        }
+
+        $settings = get_option('seazonify_settings', array());
+        if (!is_array($settings)) {
+            $settings = array();
+        }
+        $settings['api_key'] = $api_key;
+        update_option('seazonify_settings', $settings);
+        delete_transient('seazonify_connection_status');
+
+        wp_send_json_success(array('message' => __('API key saved.', 'seazonify')));
+    }
+
+    /**
+     * AJAX: Save per-combo customization config and activate the combo effect.
+     */
+    public function ajax_save_combo_config()
+    {
+        check_ajax_referer('seazonify_admin', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Unauthorized', 'seazonify')), 403);
+        }
+
+        $effect_id = isset($_POST['effect_id']) ? sanitize_text_field(wp_unslash($_POST['effect_id'])) : '';
+        $raw_cfg = isset($_POST['config']) ? sanitize_text_field(wp_unslash($_POST['config'])) : '{}';
+        $decoded = json_decode($raw_cfg, true);
+
+        if (empty($effect_id) || !is_array($decoded)) {
+            wp_send_json_error(array('message' => __('Invalid combo configuration.', 'seazonify')), 400);
+        }
+
+        $clean_cfg = array();
+        foreach ($decoded as $k => $v) {
+            $key = sanitize_key($k);
+            if ($key === '') {
+                continue;
+            }
+            if (is_bool($v)) {
+                $clean_cfg[$key] = $v;
+            } elseif (is_numeric($v) && !is_string($v)) {
+                $clean_cfg[$key] = $v + 0;
+            } else {
+                $clean_cfg[$key] = sanitize_text_field((string) $v);
+            }
+        }
+
+        $settings = get_option('seazonify_settings', array());
+        if (!is_array($settings)) {
+            $settings = array();
+        }
+        if (!isset($settings['combo_configs']) || !is_array($settings['combo_configs'])) {
+            $settings['combo_configs'] = array();
+        }
+
+        $settings['combo_configs'][$effect_id] = $clean_cfg;
+        $settings['combo_effect'] = $effect_id;
+        $settings['visual_effect'] = '';
+        $settings['enabled'] = 1;
+
+        update_option('seazonify_settings', $settings);
+
+        wp_send_json_success(array(
+            'effect_id' => $effect_id,
+            'config' => $clean_cfg,
+            'message' => __('Combo settings saved & activated.', 'seazonify'),
+        ));
     }
 }

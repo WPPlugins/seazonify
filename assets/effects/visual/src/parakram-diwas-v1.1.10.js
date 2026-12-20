@@ -29,7 +29,7 @@ const parakramDiwasEffect = {
       overflow: hidden;
       font-family: 'Cinzel', serif;
     }
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap');
+    
     #szfy-parakram-canvas {
       width: 100%;
       height: 100%;

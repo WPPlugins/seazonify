@@ -1,7 +1,7 @@
 {
     "page": 1,
     "total_pages": 1,
-    "total": 4,
+    "total": 8,
     "effects": [
         {
             "id": "fireplace-1",
@@ -62,6 +62,58 @@
             "audioUrl": "audio/mp3/rain-ambience-1.mp3",
             "url": "audio/mp3/rain-ambience-1.mp3",
             "jsUrl": "audio/rain-ambience-1.js"
+        },
+        {
+            "id": "autumn-ambient-v1.0.0",
+            "name": "Autumn Ambient",
+            "description": "Autumn ambient sound effect for your website. Perfect for an ambient environment in autumn season.",
+            "icon": "🍁",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/autumn-ambient.webp",
+            "author": "Seazonify",
+            "version": "1.0.0",
+            "created": "2026-01-15",
+            "audioJsUrl": "audio/dist/autumn-ambient-min-v1.0.0.js",
+            "jsUrl": "audio/dist/autumn-ambient-min-v1.0.0.js"
+        },
+        {
+            "id": "autumn-leaves-traditional-japanese-v1.0.0",
+            "name": "Autumn Leaves Traditional Japanese",
+            "description": "Traditional Japanese autumn leaves sound",
+            "icon": "🍁",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/autumn-leaves-traditional-japanese.webp",
+            "author": "Seazonify",
+            "version": "1.0.0",
+            "created": "2026-01-15",
+            "audioJsUrl": "audio/dist/autumn-leaves-traditional-japanese-min-v1.0.0.js",
+            "jsUrl": "audio/dist/autumn-leaves-traditional-japanese-min-v1.0.0.js"
+        },
+        {
+            "id": "christmas-background-music-v1.0.0",
+            "name": "Christmas Background Music",
+            "description": "Cozy, subtle Christmas background music crafted for effortless festive browsing without distraction.",
+            "icon": "🎶",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/christmas-background.webp",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.0",
+            "created": "2026-12-19",
+            "audioJsUrl": "audio/src/christmas-background-music-v1.0.0.js",
+            "jsUrl": "audio/src/christmas-background-music-v1.0.0.js"
+        },
+        {
+            "id": "christmas-inspiration-v1.0.0",
+            "name": "Christmas Inspiration",
+            "description": "Warm, uplifting holiday music with gentle bells and strings to inspire a joyful Christmas atmosphere.",
+            "icon": "🎄",
+            "type": "audio",
+            "thumbnail": "audio/thumbnails/christmas-inspiration.webp",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.0",
+            "created": "2026-12-19",
+            "audioJsUrl": "audio/src/christmas-inspiration-v1.0.0.js",
+            "jsUrl": "audio/src/christmas-inspiration-v1.0.0.js"
         }
     ]
 }

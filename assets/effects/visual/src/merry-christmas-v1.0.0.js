@@ -15,7 +15,7 @@ const merryChristmasEffect = {
   tags: ["christmas", "winter", "snow", "aurora", "magical", "holiday", "portal"],
 
   css: `
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;700&family=Great+Vibes&display=swap');
+    
 
     .szfy-mc-root {
       position: fixed;

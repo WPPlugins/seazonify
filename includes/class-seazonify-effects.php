@@ -108,7 +108,13 @@ class Seazonify_Effects {
      * Get initial effects (first page of each type) for admin panel / customizer load.
      */
     public static function get_initial_effects() {
-        $cached = get_transient('seazonify_initial_effects');
+        $mtime_sig = '';
+        foreach (array('visual', 'audio', 'combo') as $t) {
+            $p = SEAZONIFY_PLUGIN_DIR . "assets/effects/{$t}/{$t}-1.json";
+            $mtime_sig .= file_exists($p) ? filemtime($p) : '0';
+        }
+        $cache_key = 'seazonify_initial_effects_' . SEAZONIFY_VERSION . '_' . md5($mtime_sig);
+        $cached = get_transient($cache_key);
         if ($cached !== false) {
             return $cached;
         }
@@ -124,7 +130,7 @@ class Seazonify_Effects {
             }
         }
 
-        set_transient('seazonify_initial_effects', $effects, 3600);
+        set_transient($cache_key, $effects, 3600);
         return $effects;
     }
 
@@ -136,7 +142,10 @@ class Seazonify_Effects {
         $type = rtrim(strtolower($type), 's');
         $type = ($type === 'combo') ? 'combo' : $type;
 
-        $cache_key = "seazonify_{$type}_page_{$page}" . (!empty($search) ? "_" . md5($search) : "");
+        $version = defined('SEAZONIFY_VERSION') ? SEAZONIFY_VERSION : '1.0.6';
+        $json_path = SEAZONIFY_PLUGIN_DIR . "assets/effects/{$type}/{$type}-{$page}.json";
+        $mtime = file_exists($json_path) ? filemtime($json_path) : '0';
+        $cache_key = "seazonify_{$version}_{$mtime}_{$type}_page_{$page}" . (!empty($search) ? "_" . md5($search) : "");
         $cached    = get_transient($cache_key);
         if ($cached !== false) {
             // Failsafe: Ensure all cached effects are sanitized to be absolute URLs

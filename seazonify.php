@@ -3,7 +3,7 @@
  * Plugin Name: Seazonify
  * Plugin URI: https://seazonify.com
  * Description: Empower your site with high-performance seasonal effects designed to boost engagement and delight visitors year-round.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: imimofficial
  * Author URI: https://mdmimakhtar.com
  * License: GPL-2.0+
@@ -16,7 +16,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('SEAZONIFY_VERSION', '1.0.5');
+define('SEAZONIFY_VERSION', '1.0.6');
 define('SEAZONIFY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 $seazonify_plugin_url = plugin_dir_url(__FILE__);
 // Ensure absolute URL especially for environments with proxies or custom directory structures
@@ -37,11 +37,11 @@ define('SEAZONIFY_PLUGIN_URL', trailingslashit($seazonify_plugin_url));
 define('SEAZONIFY_APP_URL', 'https://api.seazonify.com');
 
 define('SEAZONIFY_LOGO_URL', SEAZONIFY_PLUGIN_URL . 'admin/images/logo.png');
-define('SEAZONIFY_GITHUB_REPO', 'itsmimakhtar/Seazonify');
+define('SEAZONIFY_GITHUB_REPO', 'akhtarx/seazonify');
 define('SEAZONIFY_GITHUB_BRANCH', 'main');
 define('SEAZONIFY_CDN_BASE', SEAZONIFY_PLUGIN_URL . 'assets');
 define('SEAZONIFY_EFFECTS_URL', SEAZONIFY_PLUGIN_URL . 'assets/effects/');
-define('SEAZONIFY_CONTROLLER_URL', SEAZONIFY_PLUGIN_URL . 'admin/js/controller.js');
+define('SEAZONIFY_CONTROLLER_URL', SEAZONIFY_PLUGIN_URL . 'admin/js/seazonify.js');
 
 /**
  * Activation hook

@@ -50,6 +50,46 @@ jQuery(document).ready(function($) {
         $('#btn-verify-otp').prop('disabled', otp.length !== 6);
     }
 
+    let resendTimer = null;
+    let resendRemaining = 0;
+    let isResending = false;
+
+    function startResendCooldown(seconds) {
+        const $resend = $('#btn-resend-otp');
+        if (!$resend.length) return;
+        if (resendTimer) clearInterval(resendTimer);
+        resendRemaining = seconds;
+        $resend.prop('disabled', true).text(`Resend code in ${resendRemaining}s`);
+        resendTimer = setInterval(function() {
+            resendRemaining--;
+            if (resendRemaining <= 0) {
+                clearInterval(resendTimer);
+                resendTimer = null;
+                $resend.prop('disabled', false).text('Resend code');
+            } else {
+                $resend.text(`Resend code in ${resendRemaining}s`);
+            }
+        }, 1000);
+    }
+
+    // Step 1: Skip Onboarding (Local Mode)
+    $('#btn-skip-onboarding').on('click', function() {
+        const $btn = $(this);
+        $btn.prop('disabled', true);
+        $.post(seazonifyAdmin.ajax_url, {
+            action: 'seazonify_skip_onboarding',
+            nonce: nonce
+        }, function(res) {
+            if (res && res.success && res.data && res.data.redirect) {
+                window.location.href = res.data.redirect;
+            } else {
+                window.location.reload();
+            }
+        }).fail(function() {
+            $btn.prop('disabled', false);
+        });
+    });
+
     // Step 1: Init Connect
     $('#btn-init-connect').on('click', function() {
         const $btn = $(this);
@@ -72,10 +112,41 @@ jQuery(document).ready(function($) {
                 console.log('[SEAZONIFY] currentEmail set to:', currentEmail);
                 $('#display-email').text(email);
                 goToStep(2);
+                startResendCooldown(60);
             } else {
                 const errorMsg = res.data && res.data.message ? res.data.message : 'Connection failed. Please check if your site can reach Seazonify.com';
                 showFeedback(errorMsg);
             }
+        });
+    });
+
+    // Step 2: Resend OTP with 60s cooldown + in-flight debounce
+    $('#btn-resend-otp').on('click', function() {
+        const $btn = $(this);
+        if (isResending || resendRemaining > 0 || !currentEmail) return;
+
+        isResending = true;
+        $btn.prop('disabled', true).text('Sending...');
+        $('#onboarding-feedback').hide();
+
+        $.post(seazonifyAdmin.ajax_url, {
+            action: 'seazonify_init_connect',
+            nonce: nonce,
+            email: currentEmail
+        }, function(res) {
+            isResending = false;
+            if (res && res.success) {
+                showFeedback('A new verification code has been sent to your inbox.', 'success');
+                startResendCooldown(60);
+            } else {
+                const errorMsg = res && res.data && res.data.message ? res.data.message : 'Could not resend verification code. Please try again.';
+                showFeedback(errorMsg);
+                $btn.prop('disabled', false).text('Resend code');
+            }
+        }).fail(function() {
+            isResending = false;
+            showFeedback('Network error while resending verification code.');
+            $btn.prop('disabled', false).text('Resend code');
         });
     });
 

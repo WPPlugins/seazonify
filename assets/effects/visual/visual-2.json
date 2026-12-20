@@ -1,7 +1,7 @@
 {
     "page": 2,
     "total_pages": 2,
-    "total": 30,
+    "total": 38,
     "effects": [
         {
             "id": "republic-day-of-india-v1.1.5",
@@ -97,7 +97,7 @@
         {
             "id": "valentine-s-day-v1.0.0",
             "name": "Valentine's Day",
-            "description": "An immersive romantic atmosphere with drifting rose petals, pulsing hearts, dreamy warm bokeh, and love letters \u2014 making any website breathe with love.",
+            "description": "An immersive romantic atmosphere with drifting rose petals, pulsing hearts, dreamy warm bokeh, and love letters — making any website breathe with love.",
             "icon": "💝",
             "type": "visual",
             "thumbnail": "visual/thumbnails/valentine.webp",
@@ -132,6 +132,136 @@
             "created": "2025-10-05",
             "visualJsUrl": "visual/dist/winter-snowflakes-classic-min-v1.0.0.js",
             "jsUrl": "visual/dist/winter-snowflakes-classic-min-v1.0.0.js"
+        },
+        {
+            "id": "blizzard-storm-v1.0.0",
+            "name": "Blizzard Storm",
+            "description": "Fast diagonal snowstorm with strong wind. Snow moves top-right to bottom-left with varied particle sizes, creating a dense blizzard on smooth canvas.",
+            "icon": "❄️",
+            "type": "visual",
+            "thumbnail": "visual/thumbnails/blizzard-storm.webp",
+            "author": "Krishna Katariya",
+            "version": "1.0.0",
+            "created": "2026-03-14",
+            "visualJsUrl": "visual/dist/blizzard-storm-min-v1.0.0.js",
+            "jsUrl": "visual/dist/blizzard-storm-min-v1.0.0.js"
+        },
+        {
+            "id": "snow-accumulation-v1.0.0",
+            "name": "Snow Accumulation",
+            "description": "Falling snowflakes gently accumulate at the bottom of the page, gradually forming a soft snow layer while continuous snowfall adds depth and a cozy winter feel.",
+            "icon": "🏔",
+            "type": "visual",
+            "thumbnail": "visual/thumbnails/snow-accumulation.webp",
+            "author": "Krishna Katariya",
+            "version": "1.0.0",
+            "created": "2026-03-14",
+            "visualJsUrl": "visual/dist/snow-accumulation-min-v1.0.0.js",
+            "jsUrl": "visual/dist/snow-accumulation-min-v1.0.0.js"
+        },
+        {
+            "id": "winter-mist-v1.0.0",
+            "name": "Winter Mist",
+            "description": "Soft cold mist slowly drifts across the screen, creating a calm winter atmosphere with gentle fog movement that adds depth without distracting from page content.",
+            "icon": "❄️",
+            "type": "visual",
+            "thumbnail": "visual/thumbnails/winter-mist.webp",
+            "author": "Krishna Katariya",
+            "version": "1.0.0",
+            "created": "2026-03-15",
+            "visualJsUrl": "visual/dist/winter-mist-min-v1.0.0.js",
+            "jsUrl": "visual/dist/winter-mist-min-v1.0.0.js"
+        },
+        {
+            "id": "early-autumn-sarat-v1.0.0",
+            "name": "Early Autumn (Sarat)",
+            "description": "A premium, iconic celebration of Early Autumn featuring the beloved Shiuli (Night Jasmine) flowers gently falling and landing on your screen. Includes swaying Kashphul (Catkin) borders and a serene blue-sky atmosphere for a truly nostalgic and high-end experience.",
+            "icon": "🌼",
+            "type": "visual",
+            "thumbnail": "",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.0",
+            "created": "2026-03-10",
+            "visualJsUrl": "visual/src/early-autumn-sarat-v1.0.0.js",
+            "jsUrl": "visual/src/early-autumn-sarat-v1.0.0.js"
+        },
+        {
+            "id": "glacial-frost-v1.0.0",
+            "name": "Glacial Frost",
+            "description": "Crisp geometric ice crystals, soft bokeh snow-orbs, and a delicate icy edge vignette. Sprite-cached on a single canvas for smooth 60fps across all devices.",
+            "icon": "🧊",
+            "type": "visual",
+            "thumbnail": "",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.0",
+            "created": "2026-12-19",
+            "visualJsUrl": "visual/src/glacial-frost-v1.0.0.js",
+            "jsUrl": "visual/src/glacial-frost-v1.0.0.js"
+        },
+        {
+            "id": "glowing-magical-butterflies-v1.0.0",
+            "name": "Glowing Magical Butterflies",
+            "description": "Bioluminescent, highly realistic butterflies fluttering organically across your screen in 3D space, adding a purely magical and enchanting atmosphere.",
+            "icon": "🦋",
+            "type": "visual",
+            "thumbnail": "",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.0",
+            "created": "2026-08-23",
+            "visualJsUrl": "visual/src/glowing-magical-butterflies-v1.0.0.js",
+            "jsUrl": "visual/src/glowing-magical-butterflies-v1.0.0.js"
+        },
+        {
+            "id": "gulal-vayu-v2.2.2",
+            "name": "Holi Splash",
+            "description": "Hyper-realistic colored water balloons bursting on screen with viscous, organic liquid physics in cinematic slow motion.",
+            "icon": "🔫",
+            "type": "visual",
+            "thumbnail": "",
+            "author": "Md Mim Akhtar",
+            "version": "2.2.2",
+            "created": "2026-01-25",
+            "visualJsUrl": "visual/src/gulal-vayu-v2.2.2.js",
+            "jsUrl": "visual/src/gulal-vayu-v2.2.2.js"
+        },
+        {
+            "id": "independence-day-india-v1.0.0",
+            "name": "Independence Day (India)",
+            "description": "A majestic and premium celebration of India's Independence Day. Features a weaving liquid tricolor silk background, a spiritual Ashoka Chakra pulse, and white doves of peace flying across a serene atmosphere. Includes a tricolor floral tribute of Jasmine and Marigold.",
+            "icon": "🇮🇳",
+            "type": "visual",
+            "thumbnail": "",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.0",
+            "created": "2026-03-10",
+            "visualJsUrl": "visual/src/independence-day-india-v1.0.0.js",
+            "jsUrl": "visual/src/independence-day-india-v1.0.0.js"
+        },
+        {
+            "id": "independence-day-india-v2.0.0",
+            "name": "Bharat: The Celestial Spirit",
+            "description": "An 'out-of-the-world' cinematic celebration of India's freedom. Features a glowing star-field forming the map of India, an electric tricolor nebula painted by your cursor, and a brilliant Ashoka Quasar. Experience the voyage of a nation into the future of the cosmos.",
+            "icon": "🌌",
+            "type": "visual",
+            "thumbnail": "",
+            "author": "Md Mim Akhtar",
+            "version": "2.0.0",
+            "created": "2026-03-10",
+            "visualJsUrl": "visual/src/independence-day-india-v2.0.0.js",
+            "jsUrl": "visual/src/independence-day-india-v2.0.0.js"
+        },
+        {
+            "id": "yuletide-lights-v1.0.0",
+            "name": "Yuletide Lights",
+            "description": "Realistic twinkling Christmas fairy-light strings along the edges with glowing glass filament bulbs, additive light halos, soft snow, and interactive swing & flare.",
+            "icon": "🎄",
+            "type": "visual",
+            "thumbnail": "",
+            "author": "Md Mim Akhtar",
+            "version": "1.0.0",
+            "created": "2026-12-19",
+            "visualJsUrl": "visual/src/yuletide-lights-v1.0.0.js",
+            "jsUrl": "visual/src/yuletide-lights-v1.0.0.js"
         }
     ]
 }

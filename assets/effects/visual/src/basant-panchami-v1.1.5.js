@@ -51,7 +51,7 @@ const basantPanchamiEffect = {
       mix-blend-mode: screen; /* Adds light/glow */
     }
 
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+    
     #szfy-basant-canvas {
       width: 100%;
       height: 100%;

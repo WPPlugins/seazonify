@@ -1,341 +1,692 @@
 {
-    "page": 1,
-    "total_pages": 1,
-    "total": 1,
-    "effects": [
-        {
-            "id": "holiday-promo-banner-v1.0.2",
-            "name": "Holiday Promo Banner",
-            "description": "Festive announcement bar with animated holiday shimmer, coupon copy button, CTA, and header-safe push.",
-            "icon": "🏷️",
-            "type": "combo",
-            "thumbnail": "combo/thumbnails/holiday-promo-thumbnail.png",
-            "author": "Md Mim Akhtar",
-            "version": "1.0.2",
-            "created": "2026-12-18",
-            "visualJsUrl": "combo/holiday-promo-banner-v1.0.2.js",
-            "jsUrl": "combo/holiday-promo-banner-v1.0.2.js",
-            "schema": [
-                {
-                    "key": "text",
-                    "label": "Headline",
-                    "type": "text",
-                    "group": "Content",
-                    "default": "✨ Holiday Special — Enjoy 20% Off Sitewide!"
-                },
-                {
-                    "key": "coupon",
-                    "label": "Coupon Code",
-                    "type": "text",
-                    "group": "Content",
-                    "default": "SEASON20",
-                    "placeholder": "Optional"
-                },
-                {
-                    "key": "ctaText",
-                    "label": "Button Text",
-                    "type": "text",
-                    "group": "Content",
-                    "default": "Shop Now"
-                },
-                {
-                    "key": "ctaUrl",
-                    "label": "Button Link",
-                    "type": "url",
-                    "group": "Content",
-                    "default": "#pricing"
-                },
-                {
-                    "key": "bgColor",
-                    "label": "Background Color",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#0f172a"
-                },
-                {
-                    "key": "textColor",
-                    "label": "Text Color",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#f8fafc"
-                },
-                {
-                    "key": "accentColor",
-                    "label": "Button Color",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#7c3aed"
-                },
-                {
-                    "key": "accentHoverColor",
-                    "label": "Button Hover Color",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#6d28d9"
-                },
-                {
-                    "key": "buttonTextColor",
-                    "label": "Button Text Color",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#ffffff"
-                },
-                {
-                    "key": "couponBgColor",
-                    "label": "Coupon Background",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#1e293b"
-                },
-                {
-                    "key": "couponHoverBgColor",
-                    "label": "Coupon Hover Background",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#334155"
-                },
-                {
-                    "key": "closeColor",
-                    "label": "Close Button Color",
-                    "type": "color",
-                    "group": "Colors & Typography",
-                    "default": "#cbd5e1"
-                },
-                {
-                    "key": "fontFamily",
-                    "label": "Font Family",
-                    "type": "select",
-                    "group": "Colors & Typography",
-                    "options": [
-                        {
-                            "label": "Inter (Clean Sans)",
-                            "value": "'Inter', system-ui, sans-serif"
-                        },
-                        {
-                            "label": "Plus Jakarta Sans",
-                            "value": "'Plus Jakarta Sans', system-ui, sans-serif"
-                        },
-                        {
-                            "label": "Editorial Serif",
-                            "value": "Georgia, 'Times New Roman', serif"
-                        },
-                        {
-                            "label": "Monospace",
-                            "value": "ui-monospace, SFMono-Regular, monospace"
-                        }
-                    ],
-                    "default": "'Inter', system-ui, sans-serif"
-                },
-                {
-                    "key": "fontSize",
-                    "label": "Font Size",
-                    "type": "range",
-                    "group": "Colors & Typography",
-                    "min": 11,
-                    "max": 18,
-                    "step": 1,
-                    "unit": "px",
-                    "default": 13
-                },
-                {
-                    "key": "showBorder",
-                    "label": "Show Bottom Border",
-                    "type": "toggle",
-                    "group": "Borders & Effects",
-                    "default": true
-                },
-                {
-                    "key": "borderColor",
-                    "label": "Banner Border Color",
-                    "type": "color",
-                    "group": "Borders & Effects",
-                    "default": "#334155"
-                },
-                {
-                    "key": "borderWidth",
-                    "label": "Banner Border Width",
-                    "type": "range",
-                    "group": "Borders & Effects",
-                    "min": 0,
-                    "max": 6,
-                    "step": 1,
-                    "unit": "px",
-                    "default": 1
-                },
-                {
-                    "key": "showAccentStrip",
-                    "label": "Show Bottom Accent Strip",
-                    "type": "toggle",
-                    "group": "Borders & Effects",
-                    "default": true
-                },
-                {
-                    "key": "couponBorderColor",
-                    "label": "Coupon Border Color",
-                    "type": "color",
-                    "group": "Borders & Effects",
-                    "default": "#64748b"
-                },
-                {
-                    "key": "couponBorderStyle",
-                    "label": "Coupon Border Style",
-                    "type": "select",
-                    "group": "Borders & Effects",
-                    "options": [
-                        {
-                            "label": "Dashed",
-                            "value": "dashed"
-                        },
-                        {
-                            "label": "Solid",
-                            "value": "solid"
-                        },
-                        {
-                            "label": "Dotted",
-                            "value": "dotted"
-                        },
-                        {
-                            "label": "None",
-                            "value": "none"
-                        }
-                    ],
-                    "default": "dashed"
-                },
-                {
-                    "key": "buttonBorderColor",
-                    "label": "Button Border Color",
-                    "type": "color",
-                    "group": "Borders & Effects",
-                    "default": "#8b5cf6"
-                },
-                {
-                    "key": "buttonBorderWidth",
-                    "label": "Button Border Width",
-                    "type": "range",
-                    "group": "Borders & Effects",
-                    "min": 0,
-                    "max": 4,
-                    "step": 1,
-                    "unit": "px",
-                    "default": 0
-                },
-                {
-                    "key": "showShimmer",
-                    "label": "Enable Shimmer Animation",
-                    "type": "toggle",
-                    "group": "Borders & Effects",
-                    "default": true
-                },
-                {
-                    "key": "pushPage",
-                    "label": "Push site down (leave gap above header)",
-                    "type": "toggle",
-                    "group": "Layout & Spacing",
-                    "default": true
-                },
-                {
-                    "key": "pageGap",
-                    "label": "Extra Gap Below Banner",
-                    "type": "range",
-                    "group": "Layout & Spacing",
-                    "min": 0,
-                    "max": 32,
-                    "step": 2,
-                    "unit": "px",
-                    "default": 0
-                },
-                {
-                    "key": "showClose",
-                    "label": "Allow Visitors to Dismiss",
-                    "type": "toggle",
-                    "group": "Layout & Spacing",
-                    "default": true
-                },
-                {
-                    "key": "dismissCooldown",
-                    "label": "Re-show After Dismiss",
-                    "type": "select",
-                    "group": "Layout & Spacing",
-                    "options": [
-                        {
-                            "label": "This page only (re-show on reload)",
-                            "value": "0"
-                        },
-                        {
-                            "label": "Current browser session",
-                            "value": "session"
-                        },
-                        {
-                            "label": "24 hours",
-                            "value": "24h"
-                        },
-                        {
-                            "label": "7 days",
-                            "value": "7d"
-                        },
-                        {
-                            "label": "Never show again",
-                            "value": "never"
-                        }
-                    ],
-                    "default": "24h"
-                },
-                {
-                    "key": "paddingY",
-                    "label": "Bar Vertical Padding",
-                    "type": "range",
-                    "group": "Layout & Spacing",
-                    "min": 4,
-                    "max": 24,
-                    "step": 1,
-                    "unit": "px",
-                    "default": 10
-                },
-                {
-                    "key": "paddingX",
-                    "label": "Bar Horizontal Padding",
-                    "type": "range",
-                    "group": "Layout & Spacing",
-                    "min": 8,
-                    "max": 48,
-                    "step": 2,
-                    "unit": "px",
-                    "default": 16
-                },
-                {
-                    "key": "gap",
-                    "label": "Element Gap",
-                    "type": "range",
-                    "group": "Layout & Spacing",
-                    "min": 4,
-                    "max": 24,
-                    "step": 1,
-                    "unit": "px",
-                    "default": 10
-                },
-                {
-                    "key": "marginTop",
-                    "label": "Top Offset Margin",
-                    "type": "range",
-                    "group": "Layout & Spacing",
-                    "min": 0,
-                    "max": 24,
-                    "step": 1,
-                    "unit": "px",
-                    "default": 0
-                },
-                {
-                    "key": "buttonRadius",
-                    "label": "Button Corner Radius",
-                    "type": "range",
-                    "group": "Layout & Spacing",
-                    "min": 0,
-                    "max": 24,
-                    "step": 1,
-                    "unit": "px",
-                    "default": 8
-                }
-            ]
-        }
-    ]
+    "page":  1,
+    "total_pages":  1,
+    "total":  3,
+    "effects":  [
+                    {
+                        "id":  "holiday-promo-banner-v1.0.2",
+                        "name":  "Holiday Promo Banner",
+                        "description":  "Festive announcement bar with animated holiday shimmer, coupon copy button, CTA, and header-safe push.",
+                        "icon":  "🏷️",
+                        "type":  "combo",
+                        "thumbnail":  "combo/thumbnails/holiday-promo-thumbnail.png",
+                        "author":  "Md Mim Akhtar",
+                        "version":  "1.0.2",
+                        "created":  "2026-12-18",
+                        "visualJsUrl":  "combo/holiday-promo-banner-v1.0.2.js",
+                        "jsUrl":  "combo/holiday-promo-banner-v1.0.2.js",
+                        "schema":  [
+                                       {
+                                           "key":  "text",
+                                           "label":  "Headline",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "✨ Holiday Special — Enjoy 20% Off Sitewide!"
+                                       },
+                                       {
+                                           "key":  "coupon",
+                                           "label":  "Coupon Code",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "SEASON20",
+                                           "placeholder":  "Optional"
+                                       },
+                                       {
+                                           "key":  "ctaText",
+                                           "label":  "Button Text",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "Shop Now"
+                                       },
+                                       {
+                                           "key":  "ctaUrl",
+                                           "label":  "Button Link",
+                                           "type":  "url",
+                                           "group":  "Content",
+                                           "default":  "#pricing"
+                                       },
+                                       {
+                                           "key":  "bgColor",
+                                           "label":  "Background Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#0f172a"
+                                       },
+                                       {
+                                           "key":  "textColor",
+                                           "label":  "Text Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#f8fafc"
+                                       },
+                                       {
+                                           "key":  "accentColor",
+                                           "label":  "Button Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#7c3aed"
+                                       },
+                                       {
+                                           "key":  "accentHoverColor",
+                                           "label":  "Button Hover Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#6d28d9"
+                                       },
+                                       {
+                                           "key":  "buttonTextColor",
+                                           "label":  "Button Text Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#ffffff"
+                                       },
+                                       {
+                                           "key":  "couponBgColor",
+                                           "label":  "Coupon Background",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#1e293b"
+                                       },
+                                       {
+                                           "key":  "couponHoverBgColor",
+                                           "label":  "Coupon Hover Background",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#334155"
+                                       },
+                                       {
+                                           "key":  "closeColor",
+                                           "label":  "Close Button Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#cbd5e1"
+                                       },
+                                       {
+                                           "key":  "fontFamily",
+                                           "label":  "Font Family",
+                                           "type":  "select",
+                                           "group":  "Colors \u0026 Typography",
+                                           "options":  [
+                                                           {
+                                                               "label":  "Inter (Clean Sans)",
+                                                               "value":  "\u0027Inter\u0027, system-ui, sans-serif"
+                                                           },
+                                                           {
+                                                               "label":  "Plus Jakarta Sans",
+                                                               "value":  "\u0027Plus Jakarta Sans\u0027, system-ui, sans-serif"
+                                                           },
+                                                           {
+                                                               "label":  "Editorial Serif",
+                                                               "value":  "Georgia, \u0027Times New Roman\u0027, serif"
+                                                           },
+                                                           {
+                                                               "label":  "Monospace",
+                                                               "value":  "ui-monospace, SFMono-Regular, monospace"
+                                                           }
+                                                       ],
+                                           "default":  "\u0027Inter\u0027, system-ui, sans-serif"
+                                       },
+                                       {
+                                           "key":  "fontSize",
+                                           "label":  "Font Size",
+                                           "type":  "range",
+                                           "group":  "Colors \u0026 Typography",
+                                           "min":  11,
+                                           "max":  18,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  13
+                                       },
+                                       {
+                                           "key":  "showBorder",
+                                           "label":  "Show Bottom Border",
+                                           "type":  "toggle",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "borderColor",
+                                           "label":  "Banner Border Color",
+                                           "type":  "color",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  "#334155"
+                                       },
+                                       {
+                                           "key":  "borderWidth",
+                                           "label":  "Banner Border Width",
+                                           "type":  "range",
+                                           "group":  "Borders \u0026 Effects",
+                                           "min":  0,
+                                           "max":  6,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  1
+                                       },
+                                       {
+                                           "key":  "showAccentStrip",
+                                           "label":  "Show Bottom Accent Strip",
+                                           "type":  "toggle",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "couponBorderColor",
+                                           "label":  "Coupon Border Color",
+                                           "type":  "color",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  "#64748b"
+                                       },
+                                       {
+                                           "key":  "couponBorderStyle",
+                                           "label":  "Coupon Border Style",
+                                           "type":  "select",
+                                           "group":  "Borders \u0026 Effects",
+                                           "options":  [
+                                                           {
+                                                               "label":  "Dashed",
+                                                               "value":  "dashed"
+                                                           },
+                                                           {
+                                                               "label":  "Solid",
+                                                               "value":  "solid"
+                                                           },
+                                                           {
+                                                               "label":  "Dotted",
+                                                               "value":  "dotted"
+                                                           },
+                                                           {
+                                                               "label":  "None",
+                                                               "value":  "none"
+                                                           }
+                                                       ],
+                                           "default":  "dashed"
+                                       },
+                                       {
+                                           "key":  "buttonBorderColor",
+                                           "label":  "Button Border Color",
+                                           "type":  "color",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  "#8b5cf6"
+                                       },
+                                       {
+                                           "key":  "buttonBorderWidth",
+                                           "label":  "Button Border Width",
+                                           "type":  "range",
+                                           "group":  "Borders \u0026 Effects",
+                                           "min":  0,
+                                           "max":  4,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  0
+                                       },
+                                       {
+                                           "key":  "showShimmer",
+                                           "label":  "Enable Shimmer Animation",
+                                           "type":  "toggle",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "pushPage",
+                                           "label":  "Push site down (leave gap above header)",
+                                           "type":  "toggle",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "pageGap",
+                                           "label":  "Extra Gap Below Banner",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  0,
+                                           "max":  32,
+                                           "step":  2,
+                                           "unit":  "px",
+                                           "default":  0
+                                       },
+                                       {
+                                           "key":  "showClose",
+                                           "label":  "Allow Visitors to Dismiss",
+                                           "type":  "toggle",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "dismissCooldown",
+                                           "label":  "Re-show After Dismiss",
+                                           "type":  "select",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "options":  [
+                                                           {
+                                                               "label":  "This page only (re-show on reload)",
+                                                               "value":  "0"
+                                                           },
+                                                           {
+                                                               "label":  "Current browser session",
+                                                               "value":  "session"
+                                                           },
+                                                           {
+                                                               "label":  "24 hours",
+                                                               "value":  "24h"
+                                                           },
+                                                           {
+                                                               "label":  "7 days",
+                                                               "value":  "7d"
+                                                           },
+                                                           {
+                                                               "label":  "Never show again",
+                                                               "value":  "never"
+                                                           }
+                                                       ],
+                                           "default":  "24h"
+                                       },
+                                       {
+                                           "key":  "paddingY",
+                                           "label":  "Bar Vertical Padding",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  4,
+                                           "max":  24,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  10
+                                       },
+                                       {
+                                           "key":  "paddingX",
+                                           "label":  "Bar Horizontal Padding",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  8,
+                                           "max":  48,
+                                           "step":  2,
+                                           "unit":  "px",
+                                           "default":  16
+                                       },
+                                       {
+                                           "key":  "gap",
+                                           "label":  "Element Gap",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  4,
+                                           "max":  24,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  10
+                                       },
+                                       {
+                                           "key":  "marginTop",
+                                           "label":  "Top Offset Margin",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  0,
+                                           "max":  24,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  0
+                                       },
+                                       {
+                                           "key":  "buttonRadius",
+                                           "label":  "Button Corner Radius",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  0,
+                                           "max":  24,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  8
+                                       }
+                                   ]
+                    },
+                    {
+                        "id":  "flash-sale-countdown-v1.0.0",
+                        "name":  "Flash Sale Countdown",
+                        "description":  "Live urgency countdown timer with coupon copy, CTA button, and top-bar or floating-card layouts.",
+                        "icon":  "⏳",
+                        "type":  "combo",
+                        "thumbnail":  "combo/thumbnails/holiday-promo-thumbnail.png",
+                        "author":  "Md Mim Akhtar",
+                        "version":  "1.0.0",
+                        "created":  "2026-12-21",
+                        "visualJsUrl":  "combo/flash-sale-countdown-v1.0.0.js",
+                        "jsUrl":  "combo/flash-sale-countdown-v1.0.0.js",
+                        "schema":  [
+                                       {
+                                           "key":  "badgeText",
+                                           "label":  "Badge Label",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "FLASH SALE"
+                                       },
+                                       {
+                                           "key":  "text",
+                                           "label":  "Headline",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "Save 40% Before the Timer Runs Out"
+                                       },
+                                       {
+                                           "key":  "endDate",
+                                           "label":  "End Date \u0026 Time",
+                                           "type":  "datetime-local",
+                                           "group":  "Content",
+                                           "default":  "2026-12-31T23:59"
+                                       },
+                                       {
+                                           "key":  "coupon",
+                                           "label":  "Coupon Code",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "FLASH40",
+                                           "placeholder":  "Optional"
+                                       },
+                                       {
+                                           "key":  "ctaText",
+                                           "label":  "Button Text",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "Claim Offer"
+                                       },
+                                       {
+                                           "key":  "ctaUrl",
+                                           "label":  "Button Link",
+                                           "type":  "url",
+                                           "group":  "Content",
+                                           "default":  "#pricing"
+                                       },
+                                       {
+                                           "key":  "expiredText",
+                                           "label":  "Expired Message",
+                                           "type":  "text",
+                                           "group":  "Content",
+                                           "default":  "Offer Ended"
+                                       },
+                                       {
+                                           "key":  "bgColor",
+                                           "label":  "Background Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#0f172a"
+                                       },
+                                       {
+                                           "key":  "textColor",
+                                           "label":  "Text Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#f8fafc"
+                                       },
+                                       {
+                                           "key":  "accentColor",
+                                           "label":  "Button Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#7c3aed"
+                                       },
+                                       {
+                                           "key":  "accentHoverColor",
+                                           "label":  "Button Hover Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#6d28d9"
+                                       },
+                                       {
+                                           "key":  "buttonTextColor",
+                                           "label":  "Button Text Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#ffffff"
+                                       },
+                                       {
+                                           "key":  "timerBgColor",
+                                           "label":  "Timer Box Background",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#1e293b"
+                                       },
+                                       {
+                                           "key":  "timerTextColor",
+                                           "label":  "Timer Text Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#f8fafc"
+                                       },
+                                       {
+                                           "key":  "badgeBgColor",
+                                           "label":  "Badge Background",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#7c3aed"
+                                       },
+                                       {
+                                           "key":  "badgeTextColor",
+                                           "label":  "Badge Text Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#ffffff"
+                                       },
+                                       {
+                                           "key":  "closeColor",
+                                           "label":  "Close Button Color",
+                                           "type":  "color",
+                                           "group":  "Colors \u0026 Typography",
+                                           "default":  "#cbd5e1"
+                                       },
+                                       {
+                                           "key":  "fontFamily",
+                                           "label":  "Font Family",
+                                           "type":  "select",
+                                           "group":  "Colors \u0026 Typography",
+                                           "options":  [
+                                                           {
+                                                               "label":  "Inter (Clean Sans)",
+                                                               "value":  "\u0027Inter\u0027, system-ui, sans-serif"
+                                                           },
+                                                           {
+                                                               "label":  "Plus Jakarta Sans",
+                                                               "value":  "\u0027Plus Jakarta Sans\u0027, system-ui, sans-serif"
+                                                           },
+                                                           {
+                                                               "label":  "Editorial Serif",
+                                                               "value":  "Georgia, \u0027Times New Roman\u0027, serif"
+                                                           },
+                                                           {
+                                                               "label":  "Monospace",
+                                                               "value":  "ui-monospace, SFMono-Regular, monospace"
+                                                           }
+                                                       ],
+                                           "default":  "\u0027Inter\u0027, system-ui, sans-serif"
+                                       },
+                                       {
+                                           "key":  "fontSize",
+                                           "label":  "Font Size",
+                                           "type":  "range",
+                                           "group":  "Colors \u0026 Typography",
+                                           "min":  11,
+                                           "max":  18,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  13
+                                       },
+                                       {
+                                           "key":  "showBorder",
+                                           "label":  "Show Border",
+                                           "type":  "toggle",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "borderColor",
+                                           "label":  "Border Color",
+                                           "type":  "color",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  "#334155"
+                                       },
+                                       {
+                                           "key":  "borderWidth",
+                                           "label":  "Border Width",
+                                           "type":  "range",
+                                           "group":  "Borders \u0026 Effects",
+                                           "min":  0,
+                                           "max":  6,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  1
+                                       },
+                                       {
+                                           "key":  "buttonBorderColor",
+                                           "label":  "Button Border Color",
+                                           "type":  "color",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  "#8b5cf6"
+                                       },
+                                       {
+                                           "key":  "buttonBorderWidth",
+                                           "label":  "Button Border Width",
+                                           "type":  "range",
+                                           "group":  "Borders \u0026 Effects",
+                                           "min":  0,
+                                           "max":  4,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  0
+                                       },
+                                       {
+                                           "key":  "showPulse",
+                                           "label":  "Live Pulse Dot",
+                                           "type":  "toggle",
+                                           "group":  "Borders \u0026 Effects",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "layout",
+                                           "label":  "Display Layout",
+                                           "type":  "select",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "options":  [
+                                                           {
+                                                               "label":  "Top Announcement Bar",
+                                                               "value":  "bar"
+                                                           },
+                                                           {
+                                                               "label":  "Floating Corner Card",
+                                                               "value":  "card"
+                                                           }
+                                                       ],
+                                           "default":  "bar"
+                                       },
+                                       {
+                                           "key":  "cardPosition",
+                                           "label":  "Floating Card Corner",
+                                           "type":  "select",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "options":  [
+                                                           {
+                                                               "label":  "Bottom Right",
+                                                               "value":  "bottom-right"
+                                                           },
+                                                           {
+                                                               "label":  "Bottom Left",
+                                                               "value":  "bottom-left"
+                                                           }
+                                                       ],
+                                           "default":  "bottom-right"
+                                       },
+                                       {
+                                           "key":  "hideWhenExpired",
+                                           "label":  "Auto-Hide When Timer Expires",
+                                           "type":  "toggle",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "default":  false
+                                       },
+                                       {
+                                           "key":  "pushPage",
+                                           "label":  "Push Site Down (Bar Mode)",
+                                           "type":  "toggle",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "showClose",
+                                           "label":  "Allow Visitors to Dismiss",
+                                           "type":  "toggle",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "default":  true
+                                       },
+                                       {
+                                           "key":  "dismissCooldown",
+                                           "label":  "Re-show After Dismiss",
+                                           "type":  "select",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "options":  [
+                                                           {
+                                                               "label":  "This page only (re-show on reload)",
+                                                               "value":  "0"
+                                                           },
+                                                           {
+                                                               "label":  "Current browser session",
+                                                               "value":  "session"
+                                                           },
+                                                           {
+                                                               "label":  "24 hours",
+                                                               "value":  "24h"
+                                                           },
+                                                           {
+                                                               "label":  "7 days",
+                                                               "value":  "7d"
+                                                           },
+                                                           {
+                                                               "label":  "Never show again",
+                                                               "value":  "never"
+                                                           }
+                                                       ],
+                                           "default":  "24h"
+                                       },
+                                       {
+                                           "key":  "paddingY",
+                                           "label":  "Vertical Padding",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  6,
+                                           "max":  24,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  10
+                                       },
+                                       {
+                                           "key":  "paddingX",
+                                           "label":  "Horizontal Padding",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  10,
+                                           "max":  36,
+                                           "step":  2,
+                                           "unit":  "px",
+                                           "default":  16
+                                       },
+                                       {
+                                           "key":  "buttonRadius",
+                                           "label":  "Button Corner Radius",
+                                           "type":  "range",
+                                           "group":  "Layout \u0026 Spacing",
+                                           "min":  0,
+                                           "max":  24,
+                                           "step":  1,
+                                           "unit":  "px",
+                                           "default":  8
+                                       }
+                                   ]
+                    },
+                    {
+                        "id":  "seasonal-mystery-wheel-v1.0.0",
+                        "name":  "Seasonal Mystery Wheel",
+                        "description":  "Interactive spin-to-win seasonal campaign wheel with an animated gift box launcher, customizable prizes, coupon codes, and card patterns.",
+                        "icon":  "🎁",
+                        "type":  "combo",
+                        "thumbnail":  "combo/thumbnails/holiday-promo-thumbnail.png",
+                        "author":  "Md Mim Akhtar",
+                        "version":  "1.0.0",
+                        "created":  "2026-12-28",
+                        "visualJsUrl":  "combo/seasonal-mystery-wheel-v1.0.0.js",
+                        "jsUrl":  "combo/seasonal-mystery-wheel-v1.0.0.js"
+                    }
+                ]
 }

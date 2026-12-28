@@ -15,8 +15,15 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
     exit;
 }
 
+// Preserve shared settings if Seazonify Pro is installed
+$seazonify_pro_file = WP_PLUGIN_DIR . '/seazonify-pro/seazonify-pro.php';
+if (file_exists($seazonify_pro_file)) {
+    return;
+}
+
 // Delete options
 delete_option('seazonify_settings');
+delete_option('seazonify_onboarding_skipped');
 
 // Delete transients
 delete_transient('seazonify_effects_cache');

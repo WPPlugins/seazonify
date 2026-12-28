@@ -1,51 +1,50 @@
 === Seazonify ===
 Contributors: imimofficial
-Tags: seasonal, effects, snow, animations, customizer
+Tags: seasonal, snow, christmas, holiday, animations
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Empower your site with high-performance seasonal visual and audio effects designed to boost engagement and delight visitors year-round.
+Add falling snow, Christmas lights, autumn leaves, fireworks, ambient audio, and promo banners to WordPress—100% local, fast, and GDPR-friendly.
 
 == Description ==
 
-Seazonify is the ultimate seasonal engagement and UX enrichment platform for WordPress. Whether it is the magic of falling snow in winter, the serenity of autumn leaves in the fall, or festive fireworks for a celebration, Seazonify allows you to transform your website’s atmosphere with a single click.
+Seazonify is the ultimate seasonal engagement and UX enrichment platform for WordPress. Whether you want a realistic **falling snow effect** for winter, **twinkling Christmas lights**, drifting **autumn leaves**, **cherry blossoms**, festive **fireworks**, calming **background audio**, or a customizable **holiday announcement bar**, Seazonify lets you transform your website’s atmosphere in one click.
 
-Unlike generic effect plugins that rely on bloated third-party libraries or slow external CDNs, **Seazonify** is built with a **100% Local-First Architecture**. Every bundled effect runs directly from the plugin package with zero external CDN dependencies.
+Unlike generic snow, confetti, or holiday decoration plugins that rely on bloated third-party libraries or slow external CDNs, **Seazonify** is built with a **100% Local-First Architecture**. Every bundled CSS and JavaScript effect runs directly from the plugin package with zero external CDN dependencies.
 
-### Why Choose Seazonify?
+### Why Store Owners & Creators Love Seazonify
 
-*   **Premium Library**: Access 45+ high-fidelity visual, audio, and campaign combo effects, including 3D maple leaves, realistic rainfall, crackling fireplaces, and holiday themes.
-*   **Performance First**: Built with modern CSS3 and GPU-accelerated JavaScript, our effects are designed to be "invisible" to your site's performance, ensuring zero impact on your Core Web Vitals.
-*   **Total Privacy**: Seazonify does not track your visitors, collect personal data, or use external cookies. We are 100% GDPR compliant by design.
-*   **Live Customizer Integration**: Preview your seasonal transformation in real-time. Layer visual, audio, and customizable combo campaigns together in the native WordPress Customizer before your visitors ever see them.
-*   **Enterprise-Grade Reliability**: Our "Self-Healing Asset Resolver" dynamically resolves file paths locally, ensuring your effects work perfectly on development, staging, and production domains without manual configuration.
+*   **Ready-to-Use Seasonal Effects**: Instantly add falling snow, twinkling Christmas lights, 3D autumn leaves, spring blossoms, gentle rain, cozy fireplace audio, festive fireworks, holiday promo banners, countdowns, and a spin-to-win mystery wheel.
+*   **Fast & Lightweight**: Only the effect you turn on is loaded, keeping your site smooth and responsive for every visitor.
+*   **Privacy-Friendly by Design**: No visitor tracking, no advertising cookies, and no personal data collection.
+*   **Live Preview Before Publishing**: Test how your site looks and sounds inside the WordPress Customizer before visitors ever see it.
+*   **Zero Coding Needed**: Activate effects in one click, exclude checkout or cart pages, and turn everything off anytime.
 
 == Features ==
 
-### 1. High-Performance Visual Effects
-From subtle ambient particles to cinematic overlays, our visuals use hardware-accelerated rendering:
-*   **Weather**: Realistic Snow, Rain, Thunderstorms, and Mist.
-*   **Nature**: 3D Maple Leaves, Cherry Blossoms, Fireflies, and Spring Blooms.
+### 1. Eye-Catching Visual Effects
+Transform the mood of your site for any season or celebration:
+*   **Weather**: Falling Snow, Gentle Rain, Thunderstorms, and Soft Mist.
+*   **Nature**: Autumn Maple Leaves, Cherry Blossoms, Fireflies, and Spring Blooms.
 *   **Holidays**: Christmas, New Year, Ramadan, Diwali, Republic Day, and more.
 
-### 2. Immersive Audio Soundscapes
-Create a complete sensory experience by layering audio effects that play seamlessly in the background:
-*   **Nature Ambience**: Forest birds, ocean waves, and gentle rain.
-*   **Cozy Interiors**: Crackling fireplaces and ambient wind.
-*   **Special events**: Curated audio for festive celebrations.
+### 2. Relaxing Background Audio
+Pair visuals with soft ambient soundscapes visitors can enjoy (and mute anytime):
+*   **Nature Ambience**: Forest birds, ocean waves, and soft rainfall.
+*   **Cozy Vibes**: Crackling fireplaces and gentle winter wind.
+*   **Celebrations**: Curated festive audio for special events.
 
-### 3. Customizable Campaign Combos
-Run high-converting seasonal announcement bars and promo campaigns (like **Holiday Promo Banner**) with coupon copy buttons, CTAs, header-safe page push, and live Customizer controls for colors, hover states, borders, shimmer, and spacing—layered cleanly alongside any visual and audio effect.
+### 3. Holiday Promo Banners & Sales Combos
+Promote seasonal offers with clean, customizable announcement bars (like **Holiday Promo Banner**) featuring one-click coupon copy, call-to-action buttons, custom brand colors, and smooth spacing that keeps your navigation menu clear.
 
-### 4. Admin, Visibility & Accessibility Tools
-*   **1-Click Activation & Live Customizer**: Activate bundled effects directly from Explore Effects or preview live in the WordPress Customizer.
-*   **Visibility & Exclusions**: Exclude specific pages (like Checkout, Cart, or Account), test in Admin-Only Preview Mode, or disable on mobile devices.
-*   **Accessibility & Performance**: Built-in `prefers-reduced-motion` support, low-priority script loading, and lazy asset loading so zero assets load when effects are paused.
-*   **Security Built-in**: Follows strict WordPress.org coding standards, with no `eval()` or unauthorized remote calls.
+### 4. Built for Everyday Site Owners
+*   **1-Click On/Off & Live Preview**: Browse the library, turn effects on with one click, and preview changes live.
+*   **Smart Page Controls**: Hide effects on Checkout, Cart, Account, or any page you choose, preview in Admin-Only mode, or turn them off on mobile.
+*   **Visitor-Friendly & Accessible**: Automatically respects visitors who prefer reduced motion and stays lightweight when paused.
 
 == External services ==
 
@@ -93,52 +92,61 @@ Yes! All visual effects are responsive. We also include a "Disable on Mobile" to
 = Can I use it on a Multisite network? =
 Absolutely. Seazonify is fully compatible with WordPress Multisite installations.
 
+= How do I add falling snow or holiday lights to WordPress? =
+Install and activate Seazonify, open **Seazonify > Explore Effects**, and activate any winter snow, snowfall, Christmas lights, autumn leaves, or holiday effect in one click—no coding or theme edits required. You can preview everything live inside the WordPress Customizer before publishing.
+
+= Does it work with WooCommerce, Elementor, Divi, and other page builders? =
+Yes. Seazonify layers effects safely over any WordPress theme or page builder—including WooCommerce, Gutenberg, Elementor, and Divi—with built-in page exclusions (Cart, Checkout, Account) and Shadow DOM isolation for campaign banners so your site CSS never breaks.
+
 = Do I need to connect an account? =
 No—you can skip onboarding and use all bundled local effects in Local Mode right away. Connecting your Seazonify account lets you link your site, auto-sync your API key on paid plans, and unlock Auto Seazonify’s Global Timeline, weather triggers, and Scheduler.
 
 == Screenshots ==
 
-1. **Secure Connectivity**: Connect your site using our modern, OTP-based authentication system.
-2. **Real-Time Preview**: Our Live Customizer integration allows you to see the "Magic" before you publish it.
-3. **The Effects Library**: Browse through 45+ high-quality visual, audio, and combo effects with ease.
-4. **Advanced Controls**: Fine-tune your plugin behavior with global settings and performance toggles.
+1. **Quick Setup**: Get started in seconds with Local Mode or connect your Seazonify account.
+2. **Live Preview**: See your seasonal effects in real time before showing them to visitors.
+3. **Seasonal Effects Library**: Browse visual, ambient audio, and interactive campaign effects (promo banners, countdowns, and mystery wheel) in one place.
+4. **Simple Controls**: Hide effects on checkout pages, toggle mobile visibility, and manage preferences easily.
 
 == Changelog ==
 
+= 1.0.7 =
+* **New Seasonal Effects**: Added Crystal Snowfall (with interactive snow-dusted edges) and the spin-to-win Seasonal Mystery Wheel campaign effect.
+* **Cleaner, Faster Local Library**: Streamlined the bundled effects library so everything included matches the live Seazonify collection.
+* **Upgraded Free Controller**: Improved audio fade-in, timestamp resume across page loads, true visual effect cleanup on toggle off, and smoother keyboard/touch accessibility.
+
 = 1.0.6 =
-* **Admin UI Redesign**: Unified dark slate interface across Dashboard, Explore Effects, Scheduler, Settings, Auto Seazonify, and Onboarding.
-* **Customizable Combos & Layering**: Added customizable **Holiday Promo Banner (`v1.0.2`)** with live Customizer controls (colors, hover states, borders, shimmer, spacing), Shadow DOM style isolation, and simultaneous Visual + Audio + Combo support.
-* **Expanded Local Library**: Synced 38 visual, 8 audio, and 1 combo effect locally with zero external CDN dependencies.
-* **1-Click Controls**: Added direct effect activation from Explore Effects, 1-click live toggle on the Dashboard, and Local Mode skip + OTP resend cooldown in Onboarding.
-* **Visibility & Accessibility**: Added searchable Exclude Pages picker, Admin-Only Preview Mode, Disable on Mobile, Respect Reduced Motion (`prefers-reduced-motion`), Low-Priority Script Loading, Clear Cache, and Reset to Defaults.
-* **Updated Controller**: Upgraded to `admin/js/seazonify.js` with Shadow DOM UI isolation, `data-sidebar` support (hidden by default unless enabled), `Ctrl+Shift+Z` / `Cmd+Shift+Z`, and two-finger double-tap.
-* **WordPress Compatibility**: Tested up to WordPress 7.2.
+* **Fresh, Cleaner Dashboard**: Redesigned every screen (Dashboard, Explore Effects, Scheduler, Settings, and Onboarding) so everything feels faster and easier to use.
+* **Customizable Holiday Promo Banner**: Launch seasonal sale bars with coupon copy buttons, call-to-action links, and full color/style controls—layered right alongside your favorite visual and audio effects.
+* **Effects Included Locally**: Visual effects, ambient audio tracks, and interactive campaign effects ready to activate right away with no external loading.
+* **Faster 1-Click Controls**: Turn effects on or off straight from the Explore page or Dashboard, and start instantly without creating an account.
+* **Better Page & Visitor Controls**: Easily hide effects on Cart/Checkout pages, test privately in Admin-Only mode, turn effects off on mobile, and support visitors who prefer reduced motion.
+* **WordPress 7.2 Ready**: Tested and ready for the latest version of WordPress.
 
 = 1.0.5 =
-* **Compliance Hardening**: Removed all remaining remote CDN references flagged in the latest review pass.
-* **Source Transparency**: Added explicit mapping and documentation for all minified production assets.
-* **Architecture**: Unified the dynamic asset resolver for 100% local, environment-agnostic loading.
+* **Faster, Cleaner Loading**: All effects now load directly from your site for a smoother, more reliable visitor experience.
+* **Improved Compatibility**: Better support across local, staging, and live WordPress sites.
 
 = 1.0.4 =
-* **Ultimate Localization**: Transitioned to a 100% bundled, local-first architecture. Our entire effects library is now part of the plugin package.
-* **Self-Healing Path Resolver**: Implemented dynamic site-aware pathing to prevent broken assets on migrations.
-* **Security**: Total elimination of external CDN dependencies (jsDelivr/GitHub).
-* **Fixes**: Resolved asset path issues in "International Women's Day" and "Autumn Leaves 3D".
+* **Built-In Effects Library**: Bundled the full seasonal effects library directly inside the plugin for instant setup and better speed.
+* **Reliability Fixes**: Fixed display issues in "International Women's Day" and "Autumn Leaves 3D".
 
 = 1.0.3 =
-* Refined rate limiter transient prefixes for repository compliance.
-* Extensive documentation updates.
+* Stability improvements and clearer documentation.
 
 = 1.0.2 =
-* Localized main engine and removed inline styling.
+* Faster loading and cleaner styling compatibility with WordPress themes.
 
 = 1.0.0 =
-* Initial public release.
+* First public release of Seazonify.
 
 == Upgrade Notice ==
 
+= 1.0.7 =
+Adds Crystal Snowfall and Seasonal Mystery Wheel, streamlines the local library, and upgrades the free controller with smoother audio and cleaner toggling.
+
 = 1.0.6 =
-Major admin UI refresh, 1-click effect activation, page exclusions, reduced-motion accessibility, updated controller, and WordPress 7.2 compatibility.
+Enjoy a brand-new dashboard, 1-click effect activation, customizable Holiday Promo Banners, page exclusions, and WordPress 7.2 support.
 
 = 1.0.5 =
-Critical update for full repository compliance and improved local performance. Ensures all assets load correctly in all WordPress environments.
+Recommended update for faster, more reliable loading across all WordPress sites.

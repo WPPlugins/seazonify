@@ -3,7 +3,7 @@
  * Plugin Name: Seazonify
  * Plugin URI: https://seazonify.com
  * Description: Empower your site with high-performance seasonal effects designed to boost engagement and delight visitors year-round.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: imimofficial
  * Author URI: https://mdmimakhtar.com
  * License: GPL-2.0+
@@ -16,7 +16,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('SEAZONIFY_VERSION', '1.0.6');
+define('SEAZONIFY_VERSION', '1.0.7');
 define('SEAZONIFY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 $seazonify_plugin_url = plugin_dir_url(__FILE__);
 // Ensure absolute URL especially for environments with proxies or custom directory structures
